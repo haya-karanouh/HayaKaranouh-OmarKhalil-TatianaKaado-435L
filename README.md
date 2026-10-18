@@ -1,6 +1,29 @@
 # Security Incident Detection and Response Management System
 
-Backend foundation for nine independent Flask services. Each service has its own process and port, communicates with peers over HTTP, and uses the same SQLAlchemy models and database. Users, Assets, Incidents, Audit Logs, Notifications, and Playbooks endpoints are implemented; Threats, Reports, and Vulnerabilities currently expose only `GET /health`.
+Sprint I backend for **EECE 435L**. All nine Flask services implement their business APIs: Users, Assets, Incidents, Threat Intelligence, Audit Logs, Security Reports, Vulnerabilities, Notifications, and Playbooks. Each service runs in its own process and port, communicates with peers over HTTP, and uses the shared SQLAlchemy models and SQLite database. The project provides 54 business endpoints and nine `GET /health` routes. A frontend is outside the scope of this sprint.
+
+## Team and service ownership
+
+| Student | Services | Ports |
+| --- | --- | --- |
+| Haya Karanouh | Users and Identity Management; Security Audit Logging; Notifications | 5001, 5005, 5008 |
+| Omar Khalil | Asset Management; Incident Management; Security Playbooks and Response | 5002, 5003, 5009 |
+| Tatiana Kaado | Threat Intelligence; Security Reports; Vulnerability Management | 5004, 5006, 5007 |
+
+## Repository layout
+
+```text
+common/        Shared models, authentication, validators, errors and HTTP helpers
+services/      One folder per service: app.py, routes.py and service.py
+database/      SQL schema and development seed scripts
+postman/       One importable Postman collection per student
+scripts/       HTTP checks, collection builders and evidence capture tools
+tests/         Service tests available on the shared main branch
+evidence/      Screenshots organized by student name
+run_all.py     Starts all nine service processes
+```
+
+Requests flow from the Flask route to its service class and then to the shared ORM. Cross-service lookups use HTTP APIs. Reports fetch their data from source services over HTTP; audit and notification submissions use the shared client helper. This is a service-based backend with shared persistence, rather than nine separate databases.
 
 ## Requirements
 
@@ -15,6 +38,17 @@ source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 cp .env.example .env
 ```
+
+On Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+```
+
+If you prefer not to activate the environment, use `.\.venv\Scripts\python.exe` in place of `python` for the remaining commands. The shell commands above the Windows example are for macOS/Linux.
 
 Set a private random `JWT_SECRET` in `.env` before using shared environments. If `DATABASE_URL` is not set, the database is created at `database/security_incidents.db`. Set `DATABASE_URL` to override it.
 
@@ -122,6 +156,26 @@ python -m scripts.evidence.tatiana_kaado_evidence --outage
 
 The evidence command requires all services running via `run_all.py`, then resets/seeds the development database, logs in through the real API and creates successful/failed login activity. It saves screenshots and two- or three-sentence explanations in `evidence/Tatiana_Kaado/` and asserts report totals against independent SQL queries. Optional `--outage` briefly pauses the verified local assets process on port 5002 and always resumes it in a finally block to demonstrate a real 503. Captures append numbered images; use a fresh output folder for a single run. The recorder falls back to installed Chrome when bundled Chromium is unavailable.
 
+### Tatiana Kaado: Threats, Reports and Vulnerabilities
+
+Threat Intelligence (`5004`) provides `POST /threats`, `GET /threats`, `GET /threats/{id}`, `GET /threats/search`, `PUT /threats/{id}`, and `DELETE /threats/{id}`. Administrators create, update and delete; administrators, analysts and auditors read and search. Indicators support IP Address, Domain, File Hash, Malware Signature and Other. Validation checks IPv4, domain syntax and MD5/SHA1/SHA256 hash formats where applicable. The combination of type and normalized value must be unique. Updates permit description, severity and source; Critical indicators notify administrators.
+
+Security Reports (`5006`) provides six read endpoints: `GET /reports/summary`, `/reports/incidents`, `/reports/assets`, `/reports/threats`, `/reports/vulnerabilities`, and `/reports/activity`. Administrators and auditors can generate reports. The service aggregates live source-service responses over HTTP, rejects unsupported query parameters, and returns 503 when a required source is unavailable or invalid. Activity reports summarize audit actions and login attempts.
+
+Vulnerability Management (`5007`) provides `POST /vulnerabilities`, `GET /vulnerabilities`, `GET /vulnerabilities/{id}`, `PUT /vulnerabilities/{id}`, `GET /vulnerabilities/search`, and `DELETE /vulnerabilities/{id}`. Administrators create/delete; administrators and analysts update; administrators, analysts and auditors read/search. Creation validates the CVE, a CVSS score from 0 to 10, matching severity, and an existing asset verified through HTTP. Status advances one step through `Open -> Under Investigation -> In Progress -> Resolved -> Closed`. Resolution records `resolved_at`; Critical findings notify administrators.
+
+Import [postman/TatianaKaado.postman_collection.json](postman/TatianaKaado.postman_collection.json), run its role-login setup, then the Threats, Vulnerabilities and Reports folders in order. Re-authenticate if a saved token expires. Request names describe the intended scenario; check the returned status and JSON to confirm the actual result.
+
+## Postman collections and screenshots
+
+| Student | Collection | Evidence |
+| --- | --- | --- |
+| Haya Karanouh | [HayaKaranouh.postman_collection.json](postman/HayaKaranouh.postman_collection.json) | [evidence/Haya_Karanouh/](evidence/Haya_Karanouh/) |
+| Omar Khalil | [OmarKhalil.postman_collection.json](postman/OmarKhalil.postman_collection.json) | [evidence/Omar_Khalil/](evidence/Omar_Khalil/) |
+| Tatiana Kaado | [TatianaKaado.postman_collection.json](postman/TatianaKaado.postman_collection.json) | [evidence/Tatiana_Kaado/](evidence/Tatiana_Kaado/) |
+
+Use `Content-Type: application/json` for JSON bodies and `Authorization: Bearer <token>` for protected routes. Setup requests save tokens and resource IDs for later requests. Valid negative tests include rejected credentials, denied roles, invalid input and missing resources. A missing/expired-token response demonstrates authentication rejection; it does not demonstrate body validation or a successful business operation.
+
 ## Evidence tooling
 
 With all services running, capture a screenshot of each real health request:
@@ -139,3 +193,10 @@ python -m scripts.evidence.haya_karanouh_evidence
 Evidence is written beneath `evidence/<Full_Name_with_underscores>/`; numbered PNGs are accompanied by `captions.md`. `EvidenceRecorder.api` sends a real request before capturing its status, elapsed time, and response. `EvidenceRecorder.db` permits read-only parameterized SQLite queries. `EvidenceRecorder.text` captures supplied command output. No response or query result is synthesized by the recorder.
 
 The `scripts.evidence.login(username, password)` helper uses `POST /users/login` when it exists. For a 404 response only, it warns and falls back to `scripts.dev_token`; this fallback checks that the requested seeded account is active.
+
+## Technical references
+
+- [Flask blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) and [error handling](https://flask.palletsprojects.com/en/stable/errorhandling/)
+- [SQLAlchemy constraints](https://docs.sqlalchemy.org/en/20/core/constraints.html) and [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html)
+- [PyJWT usage](https://pyjwt.readthedocs.io/en/stable/usage.html) and [bcrypt](https://pypi.org/project/bcrypt/)
+- [Postman collections](https://learning.postman.com/docs/use/use-collections/overview)
