@@ -1,5 +1,6 @@
 """Asset business logic. Author: Omar Khalil."""
 import requests
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import ServiceUnavailable
 from common.constants import ASSET_CRITICALITIES, ASSET_STATUSES, DATA_CREATED, DATA_UPDATED, DATA_DELETED, STATUS_CHANGED
@@ -88,11 +89,12 @@ class AssetsService:
         if set(filters) - {'name', 'asset_type', 'ip_address', 'department', 'criticality'}:
             raise ValidationError('Unsupported asset search filter')
         self.validate(filters)
-        query = db.session.query(Asset)
+        query = select(Asset.__table__)
         for field, value in filters.items():
             column = getattr(Asset, field)
             query = query.filter(column.contains(value, autoescape=True) if field == 'name' else column == value)
-        return [self.serialize(asset) for asset in query.order_by(Asset.id).all()]
+        rows = db.session.execute(query.order_by(Asset.id)).mappings()
+        return [dict(row) for row in rows]
 
     def get(self, asset_id):
         data = self.serialize(self.find(asset_id))

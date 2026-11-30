@@ -58,3 +58,31 @@ def get(asset_id):
 def search():
     """Author: Omar Khalil. Assets retrieved."""
     return success_response('Assets retrieved', {'assets': service.list(request.args)})
+
+@blueprint.get("/ready")
+def ready():
+    """Omar Khalil: verify the asset table and the required Users service."""
+    import requests
+    from sqlalchemy import select
+    from sqlalchemy.exc import SQLAlchemyError
+    from werkzeug.exceptions import ServiceUnavailable
+
+    from common.db import db
+    from common.models import Asset
+    from common.service_client import call_service
+
+    try:
+        db.session.execute(select(Asset.id).limit(1))
+    except SQLAlchemyError as error:
+        raise ServiceUnavailable("Assets database is unavailable") from error
+
+    try:
+        response = call_service("GET", "users", "/health")
+        response.raise_for_status()
+        payload = response.json()
+        if not isinstance(payload, dict) or payload.get("status") != "success":
+            raise ValueError("Invalid Users health response")
+    except (requests.RequestException, ValueError) as error:
+        raise ServiceUnavailable("Users service is unavailable") from error
+
+    return success_response("Assets service is ready", {"database": "up", "users": "up"})

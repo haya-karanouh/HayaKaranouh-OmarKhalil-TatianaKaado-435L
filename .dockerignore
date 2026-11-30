@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+.venv
+.sprint2-deps
+**/__pycache__
+**/target
+**/*.db
+evidence
+**/.pybuilder

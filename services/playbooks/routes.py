@@ -58,3 +58,11 @@ def status(action_id):
 def delete(playbook_id):
     """Author: Omar Khalil. Playbook deleted."""
     return success_response('Playbook deleted', service.delete(playbook_id, g.user))
+
+@blueprint.get("/api/v2/playbooks")
+@require_roles(ADMIN, ANALYST, AUDITOR)
+def list_playbooks_v2():
+    """Omar Khalil: provide a compact list with pagination metadata."""
+    from flask import request
+
+    return success_response("Playbooks retrieved", service.list_v2(request.args))

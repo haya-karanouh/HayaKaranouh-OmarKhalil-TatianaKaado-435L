@@ -1,6 +1,7 @@
 """Playbook business rules. Author: Omar Khalil."""
 from datetime import datetime
 import requests
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import ServiceUnavailable
 from common.constants import INCIDENT_SEVERITIES, RESPONSE_ACTION_STATUSES, DATA_CREATED, DATA_DELETED, DATA_UPDATED, STATUS_CHANGED
@@ -60,7 +61,25 @@ class PlaybooksService:
         return self.serialize(playbook)
 
     def list(self):
-        return [self.serialize(row) for row in db.session.query(Playbook).order_by(Playbook.id).all()]
+        rows = db.session.execute(select(Playbook.__table__).order_by(Playbook.id)).mappings()
+        return [{key: value.isoformat() if isinstance(value, datetime) else value
+                 for key, value in row.items()} for row in rows]
+
+    def list_v2(self, filters):
+        if set(filters) - {'limit', 'offset'} or any(len(filters.getlist(key)) != 1 for key in filters):
+            raise ValidationError('Provide at most one limit and one offset')
+        try:
+            limit = int(filters.get('limit', 25))
+            offset = int(filters.get('offset', 0))
+        except ValueError as error:
+            raise ValidationError('limit and offset must be integers') from error
+        if not 1 <= limit <= 100 or not 0 <= offset <= 2_147_483_647:
+            raise ValidationError('limit must be 1-100 and offset must be 0-2147483647')
+        page = select(Playbook.id, Playbook.name, Playbook.severity, Playbook.incident_category)
+        rows = db.session.execute(page.order_by(Playbook.id).limit(limit).offset(offset)).mappings()
+        items = [dict(row) for row in rows]
+        total = db.session.scalar(select(func.count()).select_from(Playbook))
+        return {'items': items, 'total': total, 'limit': limit, 'offset': offset}
 
     def get(self, playbook_id):
         result = self.serialize(self.find(playbook_id))
