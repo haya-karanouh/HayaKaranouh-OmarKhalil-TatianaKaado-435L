@@ -1,0 +1,87 @@
+name: omar-sprint2
+
+x-environment: &environment
+  JWT_SECRET: ${OMAR_JWT_SECRET:?Set OMAR_JWT_SECRET to a shared random secret}
+  DATABASE_URL: sqlite:////data/omar.db
+  USERS_SERVICE_URL: http://users:5001
+  ASSETS_SERVICE_URL: http://assets:5002
+  INCIDENTS_SERVICE_URL: http://incidents:5003
+  LOGS_SERVICE_URL: http://logs:5005
+  VULNERABILITIES_SERVICE_URL: http://vulnerabilities:5007
+  NOTIFICATIONS_SERVICE_URL: http://notifications:5008
+  PLAYBOOKS_SERVICE_URL: http://playbooks:5009
+
+x-common: &common
+  init: true
+  stop_signal: SIGINT
+  environment: *environment
+  volumes:
+    - omar-data:/data
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+
+x-peers: &peers
+  <<: *common
+  build:
+    context: .
+    dockerfile: sprint2_omar/Dockerfile.peers
+
+services:
+  db-init:
+    build:
+      context: .
+      dockerfile: sprint2_omar/Dockerfile.peers
+    environment: *environment
+    volumes:
+      - omar-data:/data
+    command: ["python", "-m", "database.seed"]
+  users:
+    <<: *peers
+    command: ["waitress-serve", "--listen=0.0.0.0:5001", "services.users.app:app"]
+    ports: ["127.0.0.1:5001:5001"]
+  logs:
+    <<: *peers
+    command: ["waitress-serve", "--listen=0.0.0.0:5005", "services.logs.app:app"]
+  vulnerabilities:
+    <<: *peers
+    command: ["waitress-serve", "--listen=0.0.0.0:5007", "services.vulnerabilities.app:app"]
+  notifications:
+    <<: *peers
+    command: ["waitress-serve", "--listen=0.0.0.0:5008", "services.notifications.app:app"]
+  assets:
+    <<: *common
+    build:
+      context: .
+      dockerfile: services/assets/Dockerfile
+    ports: ["127.0.0.1:5002:5002"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5002/ready', timeout=6)"]
+      interval: 10s
+      timeout: 8s
+      retries: 3
+  incidents:
+    <<: *common
+    build:
+      context: .
+      dockerfile: services/incidents/Dockerfile
+    ports: ["127.0.0.1:5003:5003"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/health', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+  playbooks:
+    <<: *common
+    build:
+      context: .
+      dockerfile: services/playbooks/Dockerfile
+    ports: ["127.0.0.1:5009:5009"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5009/health', timeout=2)"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+
+volumes:
+  omar-data:

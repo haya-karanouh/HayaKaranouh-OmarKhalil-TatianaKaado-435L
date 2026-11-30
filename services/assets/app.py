@@ -3,7 +3,7 @@
 from flask import Flask
 
 from common.db import init_db
-from common.errors import register_error_handlers
+from sprint2_omar.http import register_sprint2_errors
 from services.assets.routes import blueprint
 
 
@@ -11,7 +11,7 @@ def create_app():
     app = Flask(__name__)
     import common.models  # noqa: F401
     init_db(app)
-    register_error_handlers(app)
+    register_sprint2_errors(app)
     app.register_blueprint(blueprint)
     return app
 

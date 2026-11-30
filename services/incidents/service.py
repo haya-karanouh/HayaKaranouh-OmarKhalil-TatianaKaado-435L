@@ -1,6 +1,7 @@
 """Incident business rules. Author: Omar Khalil."""
 from datetime import datetime
 import requests
+from sqlalchemy import func, select
 from werkzeug.exceptions import ServiceUnavailable
 from common.constants import ADMIN, ANALYST, EMPLOYEE, SERVICE, INCIDENT_SEVERITIES, INCIDENT_STATUSES, DATA_CREATED, STATUS_CHANGED, INCIDENT_ASSIGNED
 from common.db import db
@@ -69,7 +70,7 @@ class IncidentsService:
     def list(self, filters):
         if set(filters) - {'asset_id'}:
             raise ValidationError('Unsupported incident filter')
-        query = db.session.query(Incident)
+        query = select(Incident.__table__)
         if 'asset_id' in filters:
             try:
                 asset_id = int(filters['asset_id'])
@@ -77,7 +78,21 @@ class IncidentsService:
                 raise ValidationError('asset_id must be a positive integer') from error
             self.positive_id(asset_id, 'asset_id')
             query = query.filter_by(asset_id=asset_id)
-        return [self.serialize(row) for row in query.order_by(Incident.id).all()]
+        rows = db.session.execute(query.order_by(Incident.id)).mappings()
+        return [{key: value.isoformat() if isinstance(value, datetime) else value
+                 for key, value in row.items()} for row in rows]
+
+    def analytics(self):
+        """Count incidents by severity and status, including empty categories."""
+        severity = dict.fromkeys(INCIDENT_SEVERITIES, 0)
+        status = dict.fromkeys(INCIDENT_STATUSES, 0)
+        statement = select(Incident.severity, Incident.status, func.count()).group_by(
+            Incident.severity, Incident.status
+        )
+        for severity_name, status_name, count in db.session.execute(statement):
+            severity[severity_name] += count
+            status[status_name] += count
+        return {'total': sum(severity.values()), 'by_severity': severity, 'by_status': status}
 
     def get(self, incident_id, actor):
         incident = self.find(incident_id)

@@ -13,3 +13,10 @@ database/*.db
 !/evidence/Omar_Khalil/
 !/evidence/Tatiana_Kaado/
 playwright-report/
+
+# Sprint II local artifacts
+**/target/
+.sprint2-deps/
+.coverage*
+omar-sprint2-results/
+**/.pybuilder/

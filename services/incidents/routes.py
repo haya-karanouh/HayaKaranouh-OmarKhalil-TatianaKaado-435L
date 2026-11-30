@@ -58,3 +58,9 @@ def status(incident_id):
 def add_note(incident_id):
     """Author: Omar Khalil. Investigation note created."""
     return success_response('Investigation note created', service.add_note(incident_id, require_json_body(), g.user), 201)
+
+@blueprint.get("/incidents/analytics")
+@require_roles(ADMIN, AUDITOR)
+def analytics():
+    """Omar Khalil: aggregate current incident severity and status."""
+    return success_response("Incident analytics retrieved", service.analytics())
