@@ -69,7 +69,8 @@ def install_operations(app, service):
     def ready():
         checks = {}
         try:
-            db.session.execute(text("SELECT id FROM users LIMIT 1"))
+            table = service if service in ("threats", "vulnerabilities") else "users"
+            db.session.execute(text(f"SELECT id FROM {table} LIMIT 1"))
             checks["database"] = True
         except Exception:
             db.session.rollback()

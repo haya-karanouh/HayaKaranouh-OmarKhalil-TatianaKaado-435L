@@ -1260,7 +1260,7 @@
           }
         },
         {
-          "name": "Repeat three times to observe 200, 200, 429",
+          "name": "First permitted request",
           "request": {
             "method": "GET",
             "header": [
@@ -1270,7 +1270,7 @@
               }
             ],
             "url": "{{threats_url}}/threats",
-            "description": "Repeat three times to observe 200, 200, 429; expected HTTP 200. Capture request, response body and status in Postman."
+            "description": "First permitted request; expected HTTP 200. Capture request, response body and status in Postman."
           },
           "event": [
             {
@@ -1279,6 +1279,56 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second permitted request",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Second permitted request; expected HTTP 200. Capture request, response body and status in Postman."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Third request is throttled",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": "{{threats_url}}/threats",
+            "description": "Third request is throttled; expected HTTP 429. Capture request, response body and status in Postman."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 429\", function () { pm.response.to.have.status(429); });"
                 ]
               }
             }

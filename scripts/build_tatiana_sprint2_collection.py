@@ -39,7 +39,9 @@ def main():
         folders.append({'name':name.title()+' — Tatiana Kaado — HTTP errors and recovery','item':requests})
     folders.append({'name':'Rate-limit demonstration (run separately)','item':[
         {'name':'Instructions','request':{'method':'GET','url':'{{threats_url}}/health','description':'Restart the demo with THREATS_RATE_LIMIT=2 RATE_WINDOW_SECONDS=10. This setting is process-local. Obtain tokens first from users (unthrottled dependency). Within ten seconds send the following same business request three times: two return 200, the third returns 429 with Retry-After. After the window, a request returns 200. Capture each response manually; do not run the whole error collection under this low limit.'}},
-        item('Repeat three times to observe 200, 200, 429','GET','{{threats_url}}/threats',200)
+        item('First permitted request','GET','{{threats_url}}/threats',200),
+        item('Second permitted request','GET','{{threats_url}}/threats',200),
+        item('Third request is throttled','GET','{{threats_url}}/threats',429)
     ]})
     data={'info':{'name':'Tatiana Kaado — Sprint II','schema':'https://schema.getpostman.com/json/collection/v2.1.0/collection.json','description':'Run python -m scripts.demo_tatiana first. Uses disposable data on ports 6001–6008. Fault controls exist only in this isolated harness. Capture screenshots yourself in Postman; no saved/fabricated responses are included.'},
           'variable':[{'key':name+'_url','value':f'http://127.0.0.1:{port}'} for name,port in [('users',6001),('threats',6004),('reports',6006),('vulnerabilities',6007)]]+[{'key':'admin_token','value':''},{'key':'employee_token','value':''}], 'item':folders}
