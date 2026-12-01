@@ -1,5 +1,7 @@
 """Threat intelligence business logic. Author: Tatiana Kaado."""
 
+from sqlalchemy import select
+from common.serialization import serialize_mapping
 import requests
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import ServiceUnavailable
@@ -73,11 +75,11 @@ class ThreatsService:
         self.validate({key: value for key, value in filters.items() if key != "threat_type"})
         if "threat_type" in filters and filters["threat_type"] not in THREAT_TYPES:
             raise ValidationError("Invalid threat_type")
-        query = db.session.query(Threat)
+        query = select(Threat.__table__)
         for field, value in filters.items():
             column = getattr(Threat, field)
             query = query.filter(column.contains(value, autoescape=True) if field == "threat_value" else column == value)
-        return [self.serialize(row) for row in query.order_by(Threat.id).all()]
+        return [serialize_mapping(row) for row in db.session.execute(query.order_by(Threat.id)).mappings()]
 
     @staticmethod
     def find(threat_id):
