@@ -18,6 +18,6 @@ def init_db(app):
     """Attach the shared ORM to a Flask application."""
     from common.config import DATABASE_URL
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
+    app.config.setdefault("SQLALCHEMY_DATABASE_URI", DATABASE_URL)
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     db.init_app(app)

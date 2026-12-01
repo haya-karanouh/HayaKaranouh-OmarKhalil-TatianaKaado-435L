@@ -1,0 +1,514 @@
+{
+  "info": {
+    "name": "Haya Karanouh Sprint II",
+    "description": "Run with python -m sprint2_haya.demo. Fault headers are recognized only by the loopback demo; the deployed services do not accept fault injection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "usersUrl",
+      "value": "http://127.0.0.1:15001"
+    },
+    {
+      "key": "logsUrl",
+      "value": "http://127.0.0.1:15005"
+    },
+    {
+      "key": "notificationsUrl",
+      "value": "http://127.0.0.1:15008"
+    },
+    {
+      "key": "throttleUrl",
+      "value": "http://127.0.0.1:15011"
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const expected = Number(pm.info.requestName.slice(0, 3));",
+          "const body = pm.response.json();",
+          "pm.test(\"HTTP \" + expected, () => pm.response.to.have.status(expected));",
+          "pm.test(\"JSON envelope\", () => pm.expect(body.status).to.eql(expected >= 400 ? \"error\" : \"success\"));",
+          "if (expected >= 400) {",
+          "  pm.test(\"Safe error message\", () => pm.expect(body.message).to.be.a(\"string\").and.not.include(\"internal demo details\"));",
+          "  const sent = pm.request.body ? pm.variables.replaceIn(pm.request.body.raw) : \"\";",
+          "  console.log(pm.request.method + \" \" + pm.variables.replaceIn(pm.request.url.toString()) + \" \" + sent + \" -> \" + pm.response.code + \" \" + JSON.stringify(body));",
+          "}",
+          "if (expected === 429) pm.test(\"Retry-After\", () => pm.expect(Number(pm.response.headers.get(\"Retry-After\"))).to.be.above(0));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "200 Sign in as Administrator",
+          "request": {
+            "method": "POST",
+            "url": "{{usersUrl}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"Sprint2Admin1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"adminToken\", data.token);",
+                  "pm.collectionVariables.set(\"adminId\", data.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 Sign in as Employee",
+          "request": {
+            "method": "POST",
+            "url": "{{usersUrl}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"employee\", \"password\": \"Sprint2Employee1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"employeeToken\", pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Users HTTP status codes",
+      "item": [
+        {
+          "name": "400 Invalid role filter",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users?role=invalid",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "401 Missing bearer credentials",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users",
+            "header": []
+          }
+        },
+        {
+          "name": "403 Employee cannot list accounts",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "404 Unknown username",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users/does-not-exist",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "500 Unexpected application error",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "unexpected"
+              }
+            ]
+          }
+        },
+        {
+          "name": "503 SQLite temporarily unavailable",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "database"
+              }
+            ]
+          }
+        },
+        {
+          "name": "200 List users after the faults",
+          "request": {
+            "method": "GET",
+            "url": "{{usersUrl}}/users",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs HTTP status codes",
+      "item": [
+        {
+          "name": "400 Invalid date filter",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs/search?date=2026-02-29",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "401 Missing bearer credentials",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs",
+            "header": []
+          }
+        },
+        {
+          "name": "403 Employee cannot list audit logs",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "404 Unknown log ID",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs/200000",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "500 Unexpected application error",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "unexpected"
+              }
+            ]
+          }
+        },
+        {
+          "name": "503 SQLite temporarily unavailable",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "database"
+              }
+            ]
+          }
+        },
+        {
+          "name": "200 Read logs after the faults",
+          "request": {
+            "method": "GET",
+            "url": "{{logsUrl}}/logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications HTTP status codes",
+      "item": [
+        {
+          "name": "400 Invalid notification status",
+          "request": {
+            "method": "GET",
+            "url": "{{notificationsUrl}}/notifications/search?status=unknown",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "401 Missing bearer credentials",
+          "request": {
+            "method": "GET",
+            "url": "{{notificationsUrl}}/notifications/200000",
+            "header": []
+          }
+        },
+        {
+          "name": "403 Employee cannot create notices",
+          "request": {
+            "method": "POST",
+            "url": "{{notificationsUrl}}/notifications",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\":{{adminId}},\"title\":\"Sprint II test\",\"message\":\"A verified notification\",\"notification_type\":\"Security Alert\",\"severity\":\"High\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "404 Unknown notification ID",
+          "request": {
+            "method": "GET",
+            "url": "{{notificationsUrl}}/notifications/200000",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "500 Unexpected application error",
+          "request": {
+            "method": "GET",
+            "url": "{{notificationsUrl}}/notifications/search",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "unexpected"
+              }
+            ]
+          }
+        },
+        {
+          "name": "503 SQLite temporarily unavailable",
+          "request": {
+            "method": "GET",
+            "url": "{{notificationsUrl}}/notifications/search",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "X-Sprint2-Demo-Fault",
+                "value": "database"
+              }
+            ]
+          }
+        },
+        {
+          "name": "201 Create with verified recipient",
+          "request": {
+            "method": "POST",
+            "url": "{{notificationsUrl}}/notifications",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\":{{adminId}},\"title\":\"Sprint II test\",\"message\":\"A verified notification\",\"notification_type\":\"Security Alert\",\"severity\":\"High\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users login rate limiting",
+      "item": [
+        {
+          "name": "200 First login within limit",
+          "request": {
+            "method": "POST",
+            "url": "{{throttleUrl}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"Sprint2Admin1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 Second login within limit",
+          "request": {
+            "method": "POST",
+            "url": "{{throttleUrl}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"Sprint2Admin1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "429 Third login is throttled",
+          "request": {
+            "method": "POST",
+            "url": "{{throttleUrl}}/users/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"Sprint2Admin1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

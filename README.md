@@ -10,6 +10,8 @@ Sprint I backend for **EECE 435L**. All nine Flask services implement their busi
 | Omar Khalil | Asset Management; Incident Management; Security Playbooks and Response | 5002, 5003, 5009 |
 | Tatiana Kaado | Threat Intelligence; Security Reports; Vulnerability Management | 5004, 5006, 5007 |
 
+Haya's Sprint II instructions cover the Users, Audit Logs, and Notifications builds, tests, deployment, profiling and Postman collection. [Haya Karanouh Sprint II](sprint2_haya/README.md)
+
 ## Repository layout
 
 ```text

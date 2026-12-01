@@ -1,17 +1,29 @@
 """Flask application for the users service."""
 
+import os
+
 from flask import Flask
 
 from common.db import init_db
-from common.errors import register_error_handlers
+from common.sprint2_http import register_sprint2_errors
+from services.users.rate_limit import LoginRateLimiter
 from services.users.routes import blueprint
 
 
-def create_app():
+def create_app(config=None):
     app = Flask(__name__)
     import common.models  # noqa: F401
+
+    app.config.from_mapping(
+        USERS_LOGIN_LIMIT=int(os.getenv("USERS_LOGIN_LIMIT", "30")),
+        USERS_LOGIN_WINDOW=int(os.getenv("USERS_LOGIN_WINDOW", "60")),
+    )
+    app.config.update(config or {})
+    app.extensions["login_limiter"] = LoginRateLimiter(
+        app.config["USERS_LOGIN_LIMIT"], app.config["USERS_LOGIN_WINDOW"],
+    )
     init_db(app)
-    register_error_handlers(app)
+    register_sprint2_errors(app)
     app.register_blueprint(blueprint)
     return app
 

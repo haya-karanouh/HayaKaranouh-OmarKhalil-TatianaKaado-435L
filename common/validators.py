@@ -88,3 +88,17 @@ def valid_cvss(value):
         return 0.0 <= score <= 10.0
     except (TypeError, ValueError):
         return False
+
+
+def validate_text(data, **field_lengths):
+    for field, maximum in field_lengths.items():
+        if field in data:
+            value = data[field]
+            if not isinstance(value, str) or not value.strip():
+                raise ValidationError(f"{field} must contain text")
+            if maximum is not None and len(value) > maximum:
+                raise ValidationError(f"{field} must contain at most {maximum} characters")
+            try:
+                value.encode("utf-8")
+            except UnicodeEncodeError as error:
+                raise ValidationError(f"{field} must contain valid Unicode text") from error

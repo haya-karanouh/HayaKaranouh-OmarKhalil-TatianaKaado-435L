@@ -15,7 +15,25 @@ from common.db import db
 from common.errors import ConflictError, NotFoundError, PermissionDenied, ValidationError
 from common.models import User
 from common.service_client import log_event
-from common.validators import require_fields, strong_password, valid_email
+from common.validators import require_fields, strong_password, valid_email, validate_text
+
+
+USER_SUMMARY = (
+    User.id, User.full_name, User.username, User.email, User.department,
+    User.role, User.account_status, User.created_at, User.last_login,
+)
+
+
+def password_bytes(value):
+    if not isinstance(value, str):
+        raise ValidationError("password must be text of at most 72 UTF-8 bytes")
+    try:
+        raw = value.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValidationError("password must contain valid Unicode text") from error
+    if len(raw) > 72:
+        raise ValidationError("password must be text of at most 72 UTF-8 bytes")
+    return raw
 
 
 class UsersService:
@@ -23,6 +41,8 @@ class UsersService:
         allowed = {"full_name", "username", "email", "password", "department", "role"}
         required = allowed
         require_fields(data, required, allowed)
+        validate_text(data, full_name=160, username=80, email=254, department=120, role=80)
+        password = password_bytes(data["password"])
         if not valid_email(data["email"]):
             raise ValidationError("email must be a valid email address")
         if not strong_password(data["password"]):
@@ -41,7 +61,7 @@ class UsersService:
 
         user = User(
             full_name=data["full_name"], username=data["username"], email=data["email"],
-            password_hash=bcrypt.hashpw(data["password"].encode("utf-8"), bcrypt.gensalt()).decode("utf-8"),
+            password_hash=bcrypt.hashpw(password, bcrypt.gensalt()).decode("utf-8"),
             department=data["department"], role=role,
         )
         db.session.add(user)
@@ -58,14 +78,17 @@ class UsersService:
 
     def login(self, data):
         require_fields(data, {"password"}, {"username", "email", "password"})
-        identifier = data.get("username") or data.get("email")
+        password = password_bytes(data["password"])
+        field = "username" if data.get("username") else "email"
+        identifier = data.get(field)
         if not identifier:
             raise ValidationError("username or email is required")
+        validate_text(data, **{field: 80 if field == "username" else 254})
         user = db.session.query(User).filter(
             or_(User.username == identifier, User.email == identifier)
         ).first()
         password_matches = user is not None and bcrypt.checkpw(
-            data["password"].encode("utf-8"), user.password_hash.encode("utf-8")
+            password, user.password_hash.encode("utf-8")
         )
         if not password_matches:
             log_event(user.id if user else None, LOGIN_FAILED, "Failed login attempt", "Warning", "users")
@@ -94,6 +117,7 @@ class UsersService:
             raise PermissionDenied(f"You cannot update these fields: {', '.join(sorted(unexpected))}")
         if not data:
             raise ValidationError("At least one field is required")
+        validate_text(data, full_name=160, username=80, email=254, department=120, role=80, account_status=80)
         if "email" in data and not valid_email(data["email"]):
             raise ValidationError("email must be a valid email address")
         if "role" in data and data["role"] not in ROLES:
@@ -137,12 +161,20 @@ class UsersService:
         return {"id": user_id, "username": username}
 
     def list_users(self, role=None):
-        query = db.session.query(User)
+        query = db.select(*USER_SUMMARY).order_by(User.id)
         if role:
             if role not in ROLES:
                 raise ValidationError("role is not supported")
-            query = query.filter(User.role == role)
-        return [self.serialize(user) for user in query.order_by(User.id).all()]
+            query = query.where(User.role == role)
+        return [self.serialize(row) for row in db.session.execute(query)]
+
+    def verify_recipient(self, user_id):
+        if not 0 < user_id < 2**63:
+            raise NotFoundError("User not found")
+        exists = db.session.scalar(db.select(User.id).where(User.id == user_id))
+        if exists is None:
+            raise NotFoundError("User not found")
+        return {"id": exists}
 
     def get_by_username(self, username, actor):
         user = db.session.query(User).filter_by(username=username).first()

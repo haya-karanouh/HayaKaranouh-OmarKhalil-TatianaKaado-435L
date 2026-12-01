@@ -8,13 +8,14 @@ from common.db import db
 from common.errors import NotFoundError, ValidationError
 from common.models import Log, User
 from common.service_client import log_event
-from common.validators import require_fields, valid_enum
+from common.validators import require_fields, valid_enum, validate_text
 
 
 class LogsService:
     def create(self, data):
         allowed = {"user_id", "action", "description", "severity", "related_service"}
         require_fields(data, {"action", "description", "severity", "related_service"}, allowed)
+        validate_text(data, action=80, description=None, severity=80, related_service=80)
         if not valid_enum(data["action"], LOG_ACTIONS):
             raise ValidationError("action is not supported")
         if not valid_enum(data["severity"], LOG_SEVERITIES):
@@ -23,8 +24,8 @@ class LogsService:
             raise ValidationError("related_service is not supported")
         user_id = data.get("user_id")
         if user_id is not None:
-            if isinstance(user_id, bool) or not isinstance(user_id, int):
-                raise ValidationError("user_id must be an integer or null")
+            if isinstance(user_id, bool) or not isinstance(user_id, int) or not 0 < user_id < 2**63:
+                raise ValidationError("user_id must be a positive SQLite integer or null")
             if db.session.get(User, user_id) is None:
                 raise NotFoundError("User not found")
         record = Log(
@@ -56,7 +57,7 @@ class LogsService:
                 user_id = int(filters["user_id"])
             except (TypeError, ValueError) as error:
                 raise ValidationError("user_id must be a positive integer") from error
-            if user_id < 1:
+            if not 0 < user_id < 2**63:
                 raise ValidationError("user_id must be a positive integer")
             query = query.filter(Log.user_id == user_id)
         if filters.get("date"):

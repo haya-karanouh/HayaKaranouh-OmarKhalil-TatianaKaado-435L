@@ -1,10 +1,10 @@
 """HTTP routes for the users service."""
 
 import jwt
-from flask import Blueprint, g, request
+from flask import Blueprint, current_app, g, request
 
 from common.config import JWT_ALGORITHM, JWT_SECRET
-from common.constants import ADMIN, AUDITOR, EMPLOYEE
+from common.constants import ADMIN, AUDITOR, EMPLOYEE, SERVICE
 from common.auth import require_roles
 from common.errors import error_response, success_response
 from common.validators import require_fields, require_json_body
@@ -38,6 +38,7 @@ def register():
 def login():
     """Author: Haya Karanouh. Authenticate a user and return a JWT."""
     data = require_json_body({"username", "email", "password"})
+    current_app.extensions["login_limiter"].check(request.remote_addr or "unknown")
     return success_response("Login successful", service.login(data))
 
 
@@ -69,6 +70,13 @@ def list_users():
 def get_user(username):
     """Author: Haya Karanouh. Retrieve a user within the caller's access scope."""
     return success_response("User retrieved", service.get_by_username(username, g.user))
+
+
+@blueprint.get("/internal/users/<int:user_id>")
+@require_roles(SERVICE)
+def verify_recipient(user_id):
+    """Confirm a recipient ID for an authenticated peer service."""
+    return success_response("User exists", service.verify_recipient(user_id))
 
 
 @blueprint.get("/health")

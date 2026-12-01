@@ -1,10 +1,11 @@
 """Business logic for notifications service."""
 
 from datetime import datetime
+
 import requests
+from flask import current_app
 from werkzeug.exceptions import ServiceUnavailable
 
-from common.config import SERVICE_URLS
 from common.constants import (
     ADMIN, ANALYST, AUDITOR, DATA_CREATED, DATA_DELETED, EMPLOYEE, INCIDENT_SEVERITIES,
     NOTIFICATION_STATUSES, NOTIFICATION_TYPES, SERVICE, STATUS_CHANGED,
@@ -13,28 +14,23 @@ from common.db import db
 from common.errors import NotFoundError, PermissionDenied, ValidationError
 from common.models import Notification, User
 from common.service_client import call_service, log_event
-from common.validators import require_fields, valid_enum
+from common.validators import require_fields, valid_enum, validate_text
 
 
 class NotificationsService:
     def create(self, data, actor):
         allowed = {"user_id", "title", "message", "notification_type", "severity"}
         require_fields(data, allowed, allowed)
+        validate_text(data, title=200, message=None, notification_type=80, severity=80)
         user_id = data["user_id"]
-        if isinstance(user_id, bool) or not isinstance(user_id, int) or user_id < 1:
+        if isinstance(user_id, bool) or not isinstance(user_id, int) or not 0 < user_id < 2**63:
             raise ValidationError("user_id must be a positive integer")
         if not valid_enum(data["notification_type"], NOTIFICATION_TYPES):
             raise ValidationError("notification_type is not supported")
         if not valid_enum(data["severity"], INCIDENT_SEVERITIES):
             raise ValidationError("severity is not supported")
-        try:
-            response = call_service("GET", "users", "/users")
-        except requests.RequestException as error:
-            raise ServiceUnavailable("Users service is unavailable") from error
-        if response.status_code != 200:
-            raise ServiceUnavailable("Users service could not verify the notification recipient")
-        users = response.json().get("data", {}).get("users", [])
-        if not any(user.get("id") == user_id for user in users):
+        circuit = current_app.extensions["recipient_circuit"]
+        if not circuit.call(lambda: self._verify_recipient(user_id)):
             raise NotFoundError("Notification recipient user not found")
 
         notification = Notification(
@@ -45,6 +41,26 @@ class NotificationsService:
         db.session.commit()
         log_event(actor.get("user_id"), DATA_CREATED, f"Created notification {notification.id}", "Information", "notifications")
         return self.serialize(notification)
+
+    @staticmethod
+    def _verify_recipient(user_id):
+        try:
+            response = call_service(
+                "GET", "users", f"/internal/users/{user_id}",
+                timeout=current_app.config["NOTIFICATIONS_USERS_TIMEOUT"],
+            )
+            payload = response.json()
+        except (requests.RequestException, ValueError) as error:
+            raise ServiceUnavailable("Users service could not verify the notification recipient") from error
+        if isinstance(payload, dict):
+            if (response.status_code == 404 and payload.get("status") == "error"
+                    and payload.get("message") == "User not found"):
+                return False
+            data = payload.get("data")
+            if (response.status_code == 200 and payload.get("status") == "success"
+                    and isinstance(data, dict) and data.get("id") == user_id):
+                return True
+        raise ServiceUnavailable("Users service could not verify the notification recipient")
 
     def list_for_user(self, user_id, actor):
         if db.session.get(User, user_id) is None:
@@ -91,7 +107,7 @@ class NotificationsService:
                 user_id = int(filters["user_id"])
             except (TypeError, ValueError) as error:
                 raise ValidationError("user_id must be a positive integer") from error
-            if user_id < 1:
+            if not 0 < user_id < 2**63:
                 raise ValidationError("user_id must be a positive integer")
             query = query.filter(Notification.user_id == user_id)
         for field, allowed_values in (

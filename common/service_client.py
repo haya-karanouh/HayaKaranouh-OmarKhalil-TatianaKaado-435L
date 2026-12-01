@@ -12,14 +12,14 @@ def _service_token():
     return create_token({"id": None, "username": "internal-service", "role": SERVICE})
 
 
-def call_service(method, service, path, json=None, params=None):
+def call_service(method, service, path, json=None, params=None, *, timeout=5):
     """Call another service with a short-lived internal SERVICE JWT."""
     if service not in SERVICE_URLS:
         raise ValueError(f"Unknown service: {service}")
     url = f"{SERVICE_URLS[service].rstrip('/')}/{path.lstrip('/')}"
     return requests.request(
         method.upper(), url, headers={"Authorization": f"Bearer {_service_token()}"},
-        json=json, params=params, timeout=5,
+        json=json, params=params, timeout=timeout,
     )
 
 

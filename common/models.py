@@ -94,6 +94,9 @@ class Log(db.Model):
     timestamp = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
     severity = db.Column(_enum(LOG_SEVERITIES, "log_severity"), nullable=False)
     related_service = db.Column(db.String(80), nullable=False)
+    calendar_date_index = db.Index(
+        "ix_logs_calendar_date", db.func.date(timestamp), timestamp.desc(), id.desc()
+    ).ddl_if(dialect="sqlite")
 
 
 class Vulnerability(db.Model):

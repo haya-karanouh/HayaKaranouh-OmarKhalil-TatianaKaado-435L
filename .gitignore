@@ -20,3 +20,5 @@ playwright-report/
 .coverage*
 omar-sprint2-results/
 **/.pybuilder/
+
+/haya-sprint2-results/

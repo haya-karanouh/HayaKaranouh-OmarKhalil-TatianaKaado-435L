@@ -1,0 +1,67 @@
+name: haya-sprint2
+
+x-environment: &environment
+  JWT_SECRET: ${HAYA_JWT_SECRET:?Set HAYA_JWT_SECRET to a shared random secret}
+  DATABASE_URL: sqlite:////data/haya.db
+  USERS_SERVICE_URL: http://users:5001
+  LOGS_SERVICE_URL: http://logs:5005
+  NOTIFICATIONS_SERVICE_URL: http://notifications:5008
+  USERS_LOGIN_LIMIT: ${USERS_LOGIN_LIMIT:-30}
+  USERS_LOGIN_WINDOW: ${USERS_LOGIN_WINDOW:-60}
+  NOTIFICATIONS_BREAKER_THRESHOLD: ${NOTIFICATIONS_BREAKER_THRESHOLD:-3}
+  NOTIFICATIONS_BREAKER_COOLDOWN: ${NOTIFICATIONS_BREAKER_COOLDOWN:-15}
+  NOTIFICATIONS_USERS_TIMEOUT: ${NOTIFICATIONS_USERS_TIMEOUT:-1}
+
+x-app: &app
+  init: true
+  stop_signal: SIGINT
+  environment: *environment
+  volumes:
+    - haya-data:/data
+  depends_on:
+    db-init:
+      condition: service_completed_successfully
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 4
+
+services:
+  db-init:
+    image: haya-sprint2-logs:local
+    build:
+      context: .
+      dockerfile: services/logs/Dockerfile
+    environment: *environment
+    volumes:
+      - haya-data:/data
+    command: ["sh", "-c", "python -m database.seed && python -m services.logs.indexes"]
+  users:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/users/Dockerfile
+    ports: ["127.0.0.1:${HAYA_USERS_PORT:-5001}:5001"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=2)"]
+  logs:
+    <<: *app
+    image: haya-sprint2-logs:local
+    ports: ["127.0.0.1:${HAYA_LOGS_PORT:-5005}:5005"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5005/health', timeout=2)"]
+  notifications:
+    <<: *app
+    build:
+      context: .
+      dockerfile: services/notifications/Dockerfile
+    ports: ["127.0.0.1:${HAYA_NOTIFICATIONS_PORT:-5008}:5008"]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5008/health', timeout=2)"]
+
+volumes:
+  haya-data:

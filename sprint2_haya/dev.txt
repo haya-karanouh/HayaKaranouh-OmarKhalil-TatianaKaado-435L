@@ -1,0 +1,6 @@
+-r runtime.txt
+-r ../requirements-dev.txt
+pybuilder>=0.13.20,<0.14
+pytest-cov>=6,<8
+line_profiler>=4,<6
+memory_profiler>=0.61,<0.62
