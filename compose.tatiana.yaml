@@ -56,7 +56,7 @@
         "USERS_RATE_LIMIT": "${USERS_RATE_LIMIT:-120}"
       },
       "ports": [
-        "127.0.0.1:${TATIANA_USERS_HOST_PORT:-5001}:5001"
+        "127.0.0.1:${TATIANA_USERS_HOST_PORT:-25001}:5001"
       ],
       "volumes": [
         "security-data:/data"
@@ -119,7 +119,7 @@
         "ASSETS_RATE_LIMIT": "${ASSETS_RATE_LIMIT:-120}"
       },
       "ports": [
-        "127.0.0.1:${TATIANA_ASSETS_HOST_PORT:-5002}:5002"
+        "127.0.0.1:${TATIANA_ASSETS_HOST_PORT:-25002}:5002"
       ],
       "volumes": [
         "security-data:/data"
@@ -182,7 +182,7 @@
         "INCIDENTS_RATE_LIMIT": "${INCIDENTS_RATE_LIMIT:-120}"
       },
       "ports": [
-        "127.0.0.1:${TATIANA_INCIDENTS_HOST_PORT:-5003}:5003"
+        "127.0.0.1:${TATIANA_INCIDENTS_HOST_PORT:-25003}:5003"
       ],
       "volumes": [
         "security-data:/data"
