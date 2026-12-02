@@ -38,9 +38,10 @@ python -m scripts.check_deployment
 python -m scripts.capture_tatiana_docker
 Or: docker compose -f compose.tatiana.yaml up --build -d --wait
 The three service images run non-root, bind unique loopback host ports, use Compose DNS and share a persistent named SQLite volume. Supporting service code is unchanged.
+If another stack uses ports 5001–5003, set TATIANA_USERS_HOST_PORT=15001, TATIANA_ASSETS_HOST_PORT=15002 and TATIANA_INCIDENTS_HOST_PORT=15003 in your shell or local .env before running these commands. Docker host ports 5004, 5006 and 5007 are fixed.
 Stop with: docker compose -f compose.tatiana.yaml down
 Do not add --volumes unless you intentionally want to delete the demonstration database.
-Container execution was not verified on the preparation machine because Docker was unavailable. Capture build output, image/container status, network/ports, logs and stop/start recovery; add genuine screenshots via reports/docker-manifest.json and regenerate the report.
+Docker execution was verified on Omar Khalil’s machine. See evidence/Sprint_II/docker/execution.log and reports/docker-manifest.json. The capture script creates synthetic records in the demonstration database and stops, starts and recreates each assigned container. Run it against the local demonstration stack.
 
 SECRET ROTATION
 python -m scripts.init_local --rotate
@@ -48,8 +49,9 @@ Restart every cooperating service together, then log in again. Old tokens must f
 
 GIT AND REPORT
 Sprint I: git show sprint1-final
-Sprint II: git log --graph --decorate --oneline sprint1-final..sprint2
+Sprint II: git log --graph --decorate --oneline sprint1-final..sprint2/tatiana-kaado
 python -m scripts.make_tatiana_report
-The report includes local Git history images. Add actual GitHub history screenshots via reports/github-manifest.json when the branch/tag are visible on GitHub; the report labels local history as local.
+Use --reuse-existing-figures to retain the original report images for earlier captured output.
+The branch sprint2/tatiana-kaado and tag sprint1-final are published on GitHub. Tatiana’s GitHub history screenshots remain pending. Add them via reports/github-manifest.json.
 Open the Word report and update its automatic table of contents (select all, then update fields if Word does not refresh on opening).
 Keep the supplied Sprint I Word document unchanged. Submit individual documents and the team/repository text file; do not submit a combined ZIP archive.
