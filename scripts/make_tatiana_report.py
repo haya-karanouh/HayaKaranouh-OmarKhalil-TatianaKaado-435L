@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=ROOT/'evidence/Sprint_II'
+EVIDENCE=ROOT/'evidence/Tatiana_Kaado/Sprint_II'
 REPORTS=ROOT/'reports'
 NAMES={'threats':'Threat Intelligence','reports':'Security Reports','vulnerabilities':'Vulnerability Management'}
 FONT='/System/Library/Fonts/Menlo.ttc'
@@ -206,7 +206,7 @@ def main():
         r.p('On Omar Khalil’s Windows machine, Docker Desktop built the three service images and the shared dependency image. The seeded initializer exited successfully and the eight runtime containers reached healthy status. Users, Assets and Incidents used host ports 15001–15003 to coexist with Omar’s stack. Compose DNS continued to use ports 5001–5003 inside Tatiana’s bridge network.')
         r.p('The current Compose defaults publish those dependencies on 25001–25003. This leaves 15001–15003 available for Omar’s Postman demo. The screenshots and transcript preserve the original verification run.')
         r.p('The authenticated Reports summary demonstrates calls to six Compose peers. Stopping Threats or Vulnerabilities made Reports readiness and summary return HTTP 503. Both recovered after the stopped service returned. Each assigned service was stopped, started and replaced. The Threats and Vulnerabilities records and the Reports audit entry stayed available through the shared named volume.')
-        r.p('The complete command output, access logs and HTTP verification are in evidence/Sprint_II/docker/execution.log. The four Docker images are formatted transcript excerpts, not screenshots of a terminal or Docker Desktop. Obtain direct execution screenshots if required by the course’s screenshot rules. The host regression suite passed all 90 tests.')
+        r.p('The complete command output, access logs and HTTP verification are in evidence/Tatiana_Kaado/Sprint_II/docker/execution.log. The four Docker images are formatted transcript excerpts, not screenshots of a terminal or Docker Desktop. Obtain direct execution screenshots if required by the course’s screenshot rules. The host regression suite passed all 90 tests.')
         r.external('docker','deployment')
     for service,name in NAMES.items():
         r.h(name+' deployment evidence',2)
@@ -239,7 +239,7 @@ def main():
             r.p('Interpretation: concurrent source waits reduce latency for the controlled delayed sources, while thread creation adds allocation overhead. The result does not establish a production speedup, and faster/no-delay sources may benefit less. Source failures still propagate as 503; the executor waits for its running calls to finish.')
         else:
             r.p('Interpretation: direct mapping serialization reduces both the measured latency and Python allocation peak while preserving output values and order. RSS may remain unchanged or retain a higher baseline because Python/the allocator keep memory; zero sampled RSS delta does not mean the operation allocated no memory.')
-        r.p('Coverage evidence and uncovered service lines are shown in Section 2. Raw .prof files, line reports and comparison.json remain in evidence/Sprint_II/'+service+'/profiling/.')
+        r.p('Coverage evidence and uncovered service lines are shown in Section 2. Raw .prof files, line reports and comparison.json remain in evidence/Tatiana_Kaado/Sprint_II/'+service+'/profiling/.')
 
     r.page();r.h('5. HTTP status codes and error handling')
     r.table(['Status','Meaning','Demonstrated scenario'],[['400','Bad request','Missing required fields; unsupported report query'],['401','Unauthenticated','Protected request without a bearer token'],['403','Not permitted','Employee requests an administrator/auditor operation'],['404','Missing resource/route','Nonexistent indicator/finding; nonexistent report route'],['500','Unexpected server failure','Authenticated request with a controlled runtime fault in the isolated demo'],['503','Temporarily unavailable','Controlled SQLite-busy error; real required-peer outage in readiness']])

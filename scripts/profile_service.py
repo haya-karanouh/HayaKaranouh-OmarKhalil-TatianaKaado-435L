@@ -97,7 +97,7 @@ def main():
     if args.rows < 1 or args.repeat < 1:
         parser.error('rows and repeat must be positive')
     root = Path(__file__).resolve().parents[1]
-    output = root / 'evidence' / 'Sprint_II' / args.service / 'profiling'
+    output = root / 'evidence' / 'Tatiana_Kaado' / 'Sprint_II' / args.service / 'profiling'
     output.mkdir(parents=True, exist_ok=True)
     source = subprocess.check_output(['git','show',f'sprint1-final:services/{args.service}/service.py'], cwd=root)
     with tempfile.TemporaryDirectory(prefix='service-profile-') as directory:
