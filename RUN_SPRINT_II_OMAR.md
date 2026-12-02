@@ -16,8 +16,8 @@ make clean build test package
 From the repository root, replace `assets` with `incidents` or `playbooks` as needed.
 
 ```sh
-python -m pytest tests/sprint2_omar/test_assets.py --cov=services.assets --cov-report=term-missing
-python -m sprint2_omar.profile assets --baseline-zip "/path/to/original-sprint1.zip"
+python -m pytest tests/services/test_assets.py --cov=services.assets --cov-report=term-missing
+python -m scripts.profile_omar assets --baseline-zip "/path/to/original-sprint1.zip"
 ```
 
 The profiler loads the Sprint I service from the original archive and compares it with current source. The same synthetic SQLite dataset and list requests are used for both implementations. The script checks complete output equality before measuring wall time, cProfile, line_profiler, memory_profiler RSS and tracemalloc allocation peaks.
@@ -40,7 +40,7 @@ The default Compose bridge gives containers DNS names for their HTTP dependencie
 
 ## HTTP evidence and enhancements
 
-Run `python -m sprint2_omar.demo` from the repository root. Import `postman/OmarKhalil-Sprint2.postman_collection.json` into Postman and run all folders in order. The demo binds to separate loopback ports, creates a disposable database, and simulates unexpected and temporary database failures on authenticated list requests. These fault switches are defined in the isolated demo harness. The Docker images exclude the harness.
+Run `python -m scripts.demo_omar` from the repository root. Import `postman/OmarKhalil-Sprint2.postman_collection.json` into Postman and run all folders in order. The demo binds to separate loopback ports, creates a disposable database, and simulates unexpected and temporary database failures on authenticated list requests. These fault switches are defined in the isolated demo harness. The Docker images exclude the harness.
 
 For a scripted run and a real Users-service outage check, pass `--postman` with the path to the Postman CLI executable.
 
