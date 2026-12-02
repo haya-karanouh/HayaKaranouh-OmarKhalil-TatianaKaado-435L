@@ -1,0 +1,42 @@
+Timer unit: 1e-09 s
+
+Total time: 1.98245 s
+File: /var/folders/nl/pprnvhqs4tb2nyszhjvd3f000000gn/T/service-profile-o0htanjf/baseline.py
+Function: VulnerabilitiesService.list at line 88
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    88                                               def list(self, filters=None):
+    89         5      12000.0   2400.0      0.0          filters = dict(filters or {})
+    90         5      45000.0   9000.0      0.0          require_fields(filters, set(), {"cve_id", "severity", "asset_id", "status"})
+    91         5       3000.0    600.0      0.0          if "cve_id" in filters and not valid_cve(filters["cve_id"]):
+    92                                                       raise ValidationError("Invalid CVE filter")
+    93        15      13000.0    866.7      0.0          for field, choices in [("severity", INCIDENT_SEVERITIES), ("status", VULNERABILITY_STATUSES)]:
+    94        10       3000.0    300.0      0.0              if field in filters and filters[field] not in choices:
+    95                                                           raise ValidationError(f"Invalid {field} filter")
+    96         5       2000.0    400.0      0.0          if "asset_id" in filters:
+    97                                                       try:
+    98                                                           filters["asset_id"] = int(filters["asset_id"])
+    99                                                           if filters["asset_id"] < 1:
+   100                                                               raise ValueError()
+   101                                                       except (TypeError, ValueError):
+   102                                                           raise ValidationError("asset_id must be a positive integer")
+   103         5     909000.0 181800.0      0.0          query = db.session.query(Vulnerability)
+   104         5       4000.0    800.0      0.0          for field, value in filters.items():
+   105                                                       query = query.filter(getattr(Vulnerability, field) == value)
+   106         5 1143483000.0 2.29e+08     57.7          rows = query.order_by(Vulnerability.id).all()
+   107         5   18847000.0 3.77e+06      1.0          assets = self.assets() if rows else {}
+   108         5  819127000.0 1.64e+08     41.3          return [self.serialize(row, assets) for row in rows]
+
+Total time: 2.09106 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       2000.0   2000.0      0.0      start = time.perf_counter()
+    60         6       9000.0   1500.0      0.0      for _ in range(repeat):
+    61         5 2091039000.0 4.18e+08    100.0          run()
+    62         1      10000.0  10000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+

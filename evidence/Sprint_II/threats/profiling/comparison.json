@@ -1,0 +1,43 @@
+{
+  "service": "threats",
+  "platform": "macOS-12.1-x86_64-i386-64bit-Mach-O",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "rows": 3000,
+  "repeat": 5,
+  "batches": 6,
+  "parity": true,
+  "dependency_fixture": "Deterministic payloads; 3 ms delay per call; no real network",
+  "baseline_commit": "41144c90d99a2a369f85ba316528b32acf05ef17",
+  "before": {
+    "median_ms": 51.80689830012852,
+    "batches_ms": [
+      52.64767020053114,
+      59.99682940018829,
+      44.82967380026821,
+      54.85569939992274,
+      50.96612639972591,
+      47.378603799734265
+    ],
+    "python_peak_mib": 5.414095878601074,
+    "rss_start_mib": 74.4296875,
+    "rss_peak_mib": 74.56640625,
+    "rss_delta_mib": 0.13671875
+  },
+  "after": {
+    "median_ms": 36.64460689979023,
+    "batches_ms": [
+      37.27161700007855,
+      36.21211579957162,
+      35.93144740007119,
+      36.81308840023121,
+      36.47612539934926,
+      40.870791600173106
+    ],
+    "python_peak_mib": 2.303556442260742,
+    "rss_start_mib": 74.5859375,
+    "rss_peak_mib": 74.5859375,
+    "rss_delta_mib": 0.0
+  },
+  "change_percent": 29.266935288231057
+}

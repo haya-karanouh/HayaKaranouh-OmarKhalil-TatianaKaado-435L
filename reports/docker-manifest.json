@@ -1,0 +1,26 @@
+[
+  {
+    "service": "deployment",
+    "file": "evidence/Sprint_II/docker/deployment.png",
+    "caption": "Tatiana Kaado — Threat Intelligence, Security Reports and Vulnerability Management — Requirement 3 — Image builds, healthy Compose stack and authenticated report on Omar Khalil’s machine",
+    "explanation": "Docker built the three assigned images and the shared dependency image. Compose reported healthy runtime containers. The authenticated report confirmed service communication, and Docker identified the local named volume."
+  },
+  {
+    "service": "threats",
+    "file": "evidence/Sprint_II/docker/threats.png",
+    "caption": "Tatiana Kaado — Threat Intelligence — Requirement 3 — Port, readiness, stop, start, recreation and saved indicator on Omar Khalil’s machine",
+    "explanation": "Port 5004 accepted the readiness request. Stopping Threats made its port unavailable and Reports returned HTTP 503. After startup and container replacement, the same indicator returned HTTP 200 from the persistent database."
+  },
+  {
+    "service": "reports",
+    "file": "evidence/Sprint_II/docker/reports.png",
+    "caption": "Tatiana Kaado — Security Reports — Requirement 3 — Port, readiness, stop, start, recreation and retained audit record on Omar Khalil’s machine",
+    "explanation": "Port 5006 recovered after startup. The new Reports container successfully aggregated data from its peers and the previously generated audit entry remained available in the shared database through Logs."
+  },
+  {
+    "service": "vulnerabilities",
+    "file": "evidence/Sprint_II/docker/vulnerabilities.png",
+    "caption": "Tatiana Kaado — Vulnerability Management — Requirement 3 — Port, readiness, stop, start, recreation and saved vulnerability on Omar Khalil’s machine",
+    "explanation": "Stopping port 5007’s service made Reports return HTTP 503. The replacement container returned the same synthetic vulnerability with its linked asset, and Reports readiness recovered to HTTP 200."
+  }
+]

@@ -1,0 +1,6 @@
+threats: Dockerfile, non-root user, port 5004, secret substitution, persistent volume, readiness and initialization: PASS
+reports: Dockerfile, non-root user, port 5006, secret substitution, persistent volume, readiness and initialization: PASS
+vulnerabilities: Dockerfile, non-root user, port 5007, secret substitution, persistent volume, readiness and initialization: PASS
+Compose dependency service names: initialize, users, assets, incidents, threats, logs, reports, vulnerabilities, notifications
+Docker executable: NOT INSTALLED
+This is static validation only. Image builds and container execution still require Docker.

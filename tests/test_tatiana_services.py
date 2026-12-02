@@ -88,16 +88,16 @@ def test_vulnerability_notifications_and_strict_lifecycle(services):
     path = f'/vulnerabilities/{response.json["data"]["id"]}'
     assert [item[0] for item in notifications] == [1, 2]
     assert all(item[3] == "Vulnerability Alert" for item in notifications)
-    assert client.put(path, json={"status": "Open"}, headers=headers).status_code == 422
-    assert client.put(path, json={"status": "Resolved"}, headers=headers).status_code == 422
+    assert client.put(path, json={"status": "Open"}, headers=headers).status_code == 400
+    assert client.put(path, json={"status": "Resolved"}, headers=headers).status_code == 400
     for status in ["Under Investigation", "In Progress", "Resolved", "Closed"]:
         response = client.put(path, json={"status": status}, headers=headers)
         assert response.status_code == 200
         assert response.json["data"]["status"] == status
     assert response.json["data"]["resolved_at"]
-    assert client.put(path, json={"status": "Closed"}, headers=headers).status_code == 422
-    assert client.put(path, json={"resolved_at": "2099-01-01"}, headers=headers).status_code == 422
-    assert client.put(path, json={"cvss_score": 2}, headers=headers).status_code == 422
+    assert client.put(path, json={"status": "Closed"}, headers=headers).status_code == 400
+    assert client.put(path, json={"resolved_at": "2099-01-01"}, headers=headers).status_code == 400
+    assert client.put(path, json={"cvss_score": 2}, headers=headers).status_code == 400
     assert sum(event[1] == "STATUS_CHANGED" for event in events) == 4
 
 

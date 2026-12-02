@@ -1,0 +1,20 @@
+$ tar -tzf artifacts/reports/reports-2.0.0.tar.gz
+common/auth.py
+common/db.py
+common/config.py
+common/models.py
+common/validators.py
+common/constants.py
+common/__init__.py
+common/operations.py
+common/secure_config.py
+common/errors.py
+common/service_client.py
+common/serialization.py
+common/runtime_errors.py
+services/reports/service.py
+services/reports/__init__.py
+services/reports/app.py
+services/reports/routes.py
+services/__init__.py
+requirements.txt

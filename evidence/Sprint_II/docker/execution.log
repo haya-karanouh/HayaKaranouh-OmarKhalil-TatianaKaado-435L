@@ -1,0 +1,665 @@
+$ docker version --format Client={{.Client.Version}} Server={{.Server.Version}} OS={{.Server.Os}}
+Client=28.4.0 Server=28.4.0 OS=linux
+Exit code: 0
+$ docker compose version
+Docker Compose version v2.39.4-desktop.1
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml config --quiet
+
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml build initialize threats reports vulnerabilities
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.15kB done
+#1 DONE 0.0s
+
+#2 [reports internal] load build definition from Dockerfile
+#2 transferring dockerfile: 622B 0.0s done
+#2 DONE 0.0s
+
+#3 [threats internal] load build definition from Dockerfile
+#3 transferring dockerfile: 622B 0.0s done
+#3 DONE 0.1s
+
+#4 [initialize internal] load build definition from Dockerfile.dependencies
+#4 transferring dockerfile: 488B 0.0s done
+#4 DONE 0.1s
+
+#5 [vulnerabilities internal] load build definition from Dockerfile
+#5 transferring dockerfile: 646B 0.0s done
+#5 DONE 0.1s
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [vulnerabilities internal] load metadata for docker.io/library/python:3.11-slim
+#7 DONE 2.3s
+
+#8 [reports internal] load .dockerignore
+#8 transferring context: 163B 0.0s done
+#8 DONE 0.1s
+
+#9 [threats internal] load build context
+#9 transferring context: 1.22kB 0.1s done
+#9 DONE 0.1s
+
+#10 [reports internal] load build context
+#10 transferring context: 1.22kB 0.0s done
+#10 DONE 0.1s
+
+#11 [reports 1/8] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#11 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#11 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.1s done
+#11 DONE 0.1s
+
+#12 [vulnerabilities internal] load build context
+#12 transferring context: 16.47kB 0.1s done
+#12 DONE 0.1s
+
+#13 [initialize internal] load build context
+#13 transferring context: 91.53kB 0.1s done
+#13 DONE 0.1s
+
+#14 [threats 4/8] RUN pip install --no-cache-dir -r requirements.txt 'gunicorn>=23,<28' && useradd --uid 10001 --create-home app && mkdir /data && chown app:app /data
+#14 CACHED
+
+#15 [threats 7/8] COPY services/__init__.py ./services/__init__.py
+#15 CACHED
+
+#16 [threats 6/8] COPY database ./database
+#16 CACHED
+
+#17 [threats 5/8] COPY common ./common
+#17 CACHED
+
+#18 [threats 3/8] COPY requirements.txt ./
+#18 CACHED
+
+#19 [threats 8/8] COPY services/threats ./services/threats
+#19 CACHED
+
+#20 [reports 3/8] COPY requirements.txt ./
+#20 CACHED
+
+#21 [reports 7/8] COPY services/__init__.py ./services/__init__.py
+#21 CACHED
+
+#22 [reports 5/8] COPY common ./common
+#22 CACHED
+
+#23 [reports 4/8] RUN pip install --no-cache-dir -r requirements.txt 'gunicorn>=23,<28' && useradd --uid 10001 --create-home app && mkdir /data && chown app:app /data
+#23 CACHED
+
+#24 [reports 6/8] COPY database ./database
+#24 CACHED
+
+#25 [reports 8/8] COPY services/reports ./services/reports
+#25 CACHED
+
+#26 [initialize 5/8] COPY common ./common
+#26 CACHED
+
+#27 [initialize 4/8] RUN pip install --no-cache-dir -r requirements.txt 'gunicorn>=23,<28' && useradd --uid 10001 --create-home app && mkdir /data && chown app:app /data
+#27 CACHED
+
+#28 [initialize 7/8] COPY services ./services
+#28 CACHED
+
+#29 [initialize 6/8] COPY database ./database
+#29 CACHED
+
+#30 [initialize 3/8] COPY requirements.txt ./
+#30 CACHED
+
+#31 [initialize 8/8] COPY sprint2_omar/http.py ./sprint2_omar/http.py
+#31 CACHED
+
+#32 [vulnerabilities 3/8] COPY requirements.txt ./
+#32 CACHED
+
+#33 [vulnerabilities 7/8] COPY services/__init__.py ./services/__init__.py
+#33 CACHED
+
+#34 [vulnerabilities 6/8] COPY database ./database
+#34 CACHED
+
+#35 [initialize 2/8] WORKDIR /app
+#35 CACHED
+
+#36 [vulnerabilities 4/8] RUN pip install --no-cache-dir -r requirements.txt 'gunicorn>=23,<28' && useradd --uid 10001 --create-home app && mkdir /data && chown app:app /data
+#36 CACHED
+
+#37 [vulnerabilities 5/8] COPY common ./common
+#37 CACHED
+
+#38 [vulnerabilities 8/8] COPY services/vulnerabilities ./services/vulnerabilities
+#38 CACHED
+
+#39 [initialize] exporting to image
+#39 exporting layers
+#39 exporting layers 0.0s done
+#39 exporting manifest sha256:8645f5ef6723004c5ac8fb08d0fee860f6dc8b5e7493e07fba1cbec73c13f27a 0.0s done
+#39 exporting config sha256:21d49725897a16bf6080edc36554bc03be626ac3bb126367401db76d1f024dd9 0.1s done
+#39 exporting attestation manifest sha256:1c375532845fc1380e7076e57c999de7f5400aff45124579aaa32f656b14474c
+#39 exporting attestation manifest sha256:1c375532845fc1380e7076e57c999de7f5400aff45124579aaa32f656b14474c 0.2s done
+#39 exporting manifest list sha256:9f9130d8c826d63b3b60c3cf57aad753dfd27309dbe88b5568f1248a79433e74
+#39 exporting manifest list sha256:9f9130d8c826d63b3b60c3cf57aad753dfd27309dbe88b5568f1248a79433e74 0.1s done
+#39 naming to docker.io/library/security-dependencies:2.0.0 0.0s done
+#39 unpacking to docker.io/library/security-dependencies:2.0.0
+#39 unpacking to docker.io/library/security-dependencies:2.0.0 0.1s done
+#39 DONE 0.8s
+
+#40 [reports] exporting to image
+#40 exporting layers 0.0s done
+#40 exporting manifest sha256:dcfd1965d8d9b518760b1fa52d7d1612d41e7cd3cd9960544575e167789216cc 0.1s done
+#40 exporting config sha256:92ba89f06a4a0aaeb9a28a626d09f63d7f8eca36b274c1c5567d12e528d9832a 0.1s done
+#40 exporting attestation manifest sha256:ddacb140b553c7c19b5282ad523d736e73df33c7d0d0a7eca4bc7c7c9e3c196f 0.3s done
+#40 exporting manifest list sha256:6ca2539bb2f177cbfefeff84f9a75ac02c360f00f8b705be9d823372a8ca1b35 0.1s done
+#40 naming to docker.io/library/security-reports:2.0.0 0.0s done
+#40 unpacking to docker.io/library/security-reports:2.0.0 0.1s done
+#40 DONE 1.0s
+
+#41 [vulnerabilities] exporting to image
+#41 exporting layers 0.0s done
+#41 exporting manifest sha256:cc0021cee363fab8e461392a0a2ca5055c07576038ad0ae8fbf6aed7138b1932 0.1s done
+#41 exporting config sha256:d9ac21c519fddcb3534715c4b4689c7457a839763316e962c19f944c71512edc 0.1s done
+#41 exporting attestation manifest sha256:bc5ae8e0182343ceee5c5f6365a582c9fed6d6478925e8a5bb69865b41c17da3 0.2s done
+#41 exporting manifest list sha256:42e77561f4caf04c437dce439acd9fab5df6c1c2b04b7be858baed2824fc719f 0.1s done
+#41 naming to docker.io/library/security-vulnerabilities:2.0.0 0.0s done
+#41 unpacking to docker.io/library/security-vulnerabilities:2.0.0 0.1s done
+#41 DONE 1.0s
+
+#42 [threats] exporting to image
+#42 exporting layers 0.0s done
+#42 exporting manifest sha256:f61af64c7b85d5713efaabd1f35861129b38b2cead7ee64b2d9b8d55dc236d29 0.1s done
+#42 exporting config sha256:fc9ccc79b166b1603adf5bbfd7b2f42b84624bf4faa63409463cb2f12528555b 0.1s done
+#42 exporting attestation manifest sha256:33d74801f27db742d15454da25e5010e4245dda2681294eaf34d14122565d6e4 0.3s done
+#42 exporting manifest list sha256:ab5869cfbba6549f8af734f130e8d4e1c493ffe59e0d0478e6f4855fb3b327a8 0.1s done
+#42 naming to docker.io/library/security-threats:2.0.0 0.0s done
+#42 unpacking to docker.io/library/security-threats:2.0.0 0.1s done
+#42 DONE 1.0s
+
+#43 [initialize] resolving provenance for metadata file
+#43 DONE 0.3s
+
+#44 [threats] resolving provenance for metadata file
+#44 DONE 0.3s
+
+#45 [vulnerabilities] resolving provenance for metadata file
+#45 DONE 0.1s
+
+#46 [reports] resolving provenance for metadata file
+#46 DONE 0.0s
+ security-vulnerabilities:2.0.0  Built
+ security-dependencies:2.0.0  Built
+ security-threats:2.0.0  Built
+ security-reports:2.0.0  Built
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml up --no-build -d --wait --wait-timeout 120
+ Container tatiana-sprint2-initialize-1  Recreate
+ Container tatiana-sprint2-initialize-1  Recreated
+ Container tatiana-sprint2-logs-1  Recreate
+ Container tatiana-sprint2-reports-1  Recreate
+ Container tatiana-sprint2-threats-1  Recreate
+ Container tatiana-sprint2-vulnerabilities-1  Recreate
+ Container tatiana-sprint2-assets-1  Recreate
+ Container tatiana-sprint2-incidents-1  Recreate
+ Container tatiana-sprint2-notifications-1  Recreate
+ Container tatiana-sprint2-users-1  Recreate
+ Container tatiana-sprint2-logs-1  Recreated
+ Container tatiana-sprint2-vulnerabilities-1  Recreated
+ Container tatiana-sprint2-reports-1  Recreated
+ Container tatiana-sprint2-users-1  Recreated
+ Container tatiana-sprint2-incidents-1  Recreated
+ Container tatiana-sprint2-notifications-1  Recreated
+ Container tatiana-sprint2-threats-1  Recreated
+ Container tatiana-sprint2-assets-1  Recreated
+ Container tatiana-sprint2-initialize-1  Starting
+ Container tatiana-sprint2-initialize-1  Started
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-reports-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-vulnerabilities-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-users-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-notifications-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-logs-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-threats-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-assets-1  Starting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-incidents-1  Starting
+ Container tatiana-sprint2-reports-1  Started
+ Container tatiana-sprint2-notifications-1  Started
+ Container tatiana-sprint2-vulnerabilities-1  Started
+ Container tatiana-sprint2-logs-1  Started
+ Container tatiana-sprint2-incidents-1  Started
+ Container tatiana-sprint2-threats-1  Started
+ Container tatiana-sprint2-assets-1  Started
+ Container tatiana-sprint2-users-1  Started
+ Container tatiana-sprint2-notifications-1  Waiting
+ Container tatiana-sprint2-threats-1  Waiting
+ Container tatiana-sprint2-reports-1  Waiting
+ Container tatiana-sprint2-assets-1  Waiting
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-incidents-1  Waiting
+ Container tatiana-sprint2-logs-1  Waiting
+ Container tatiana-sprint2-vulnerabilities-1  Waiting
+ Container tatiana-sprint2-users-1  Waiting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-vulnerabilities-1  Healthy
+ Container tatiana-sprint2-reports-1  Healthy
+ Container tatiana-sprint2-incidents-1  Healthy
+ Container tatiana-sprint2-notifications-1  Healthy
+ Container tatiana-sprint2-threats-1  Healthy
+ Container tatiana-sprint2-assets-1  Healthy
+ Container tatiana-sprint2-logs-1  Healthy
+ Container tatiana-sprint2-users-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -a
+NAME                                IMAGE                            COMMAND                  SERVICE           CREATED          STATUS                     PORTS
+tatiana-sprint2-assets-1            security-dependencies:2.0.0      "gunicorn --bind 0.0…"   assets            15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:15002->5002/tcp
+tatiana-sprint2-incidents-1         security-dependencies:2.0.0      "gunicorn --bind 0.0…"   incidents         15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:15003->5003/tcp
+tatiana-sprint2-initialize-1        security-dependencies:2.0.0      "python -m database.…"   initialize        16 seconds ago   Exited (0) 7 seconds ago
+tatiana-sprint2-logs-1              security-dependencies:2.0.0      "gunicorn --bind 0.0…"   logs              15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:5005->5005/tcp
+tatiana-sprint2-notifications-1     security-dependencies:2.0.0      "gunicorn --bind 0.0…"   notifications     15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:5008->5008/tcp
+tatiana-sprint2-reports-1           security-reports:2.0.0           "gunicorn --bind 0.0…"   reports           15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:5006->5006/tcp
+tatiana-sprint2-threats-1           security-threats:2.0.0           "gunicorn --bind 0.0…"   threats           15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:5004->5004/tcp
+tatiana-sprint2-users-1             security-dependencies:2.0.0      "gunicorn --bind 0.0…"   users             15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:15001->5001/tcp
+tatiana-sprint2-vulnerabilities-1   security-vulnerabilities:2.0.0   "gunicorn --bind 0.0…"   vulnerabilities   15 seconds ago   Up 7 seconds (healthy)     127.0.0.1:5007->5007/tcp
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml images initialize threats reports vulnerabilities
+CONTAINER                           REPOSITORY                 TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+tatiana-sprint2-initialize-1        security-dependencies      2.0.0               linux/amd64         9f9130d8c826        58MB                18 seconds ago
+tatiana-sprint2-reports-1           security-reports           2.0.0               linux/amd64         6ca2539bb2f1        57.9MB              18 seconds ago
+tatiana-sprint2-threats-1           security-threats           2.0.0               linux/amd64         ab5869cfbba6        57.9MB              18 seconds ago
+tatiana-sprint2-vulnerabilities-1   security-vulnerabilities   2.0.0               linux/amd64         42e77561f4ca        57.9MB              18 seconds ago
+Exit code: 0
+$ docker network inspect --format {{.Driver}} {{range .Containers}}{{.Name}} {{end}} tatiana-sprint2_security
+bridge tatiana-sprint2-threats-1 tatiana-sprint2-vulnerabilities-1 tatiana-sprint2-assets-1 tatiana-sprint2-incidents-1 tatiana-sprint2-reports-1 tatiana-sprint2-users-1 tatiana-sprint2-logs-1 tatiana-sprint2-notifications-1
+Exit code: 0
+$ docker volume inspect --format {{.Name}} {{.Driver}} tatiana-sprint2_security-data
+tatiana-sprint2_security-data local
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port users 5001
+127.0.0.1:15001
+Exit code: 0
+POST http://127.0.0.1:15001/users/login
+HTTP 200
+Seeded administrator authenticated; response credentials omitted.
+$ docker compose -f compose.tatiana.yaml port assets 5002
+127.0.0.1:15002
+Exit code: 0
+GET http://127.0.0.1:15002/assets
+HTTP 200
+POST http://127.0.0.1:5004/threats
+HTTP 201
+{"id": 22, "threat_value": "docker-e21cb6ab46.example"}
+POST http://127.0.0.1:5007/vulnerabilities
+HTTP 201
+{"asset_id": 1, "id": 22, "title": "Docker verification e21cb6ab46"}
+GET http://127.0.0.1:5005/logs
+HTTP 200
+GET http://127.0.0.1:5006/reports/summary
+HTTP 200
+{"assets": 4, "critical_threats": 5, "critical_vulnerabilities": 5, "open_incidents": 4, "users": 7}
+GET http://127.0.0.1:5005/logs
+HTTP 200
+Reports generated durable audit record id=10.
+
+=== threats: readiness, stop/start, recreation and persistence ===
+$ docker compose -f compose.tatiana.yaml ps -q threats
+00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b
+00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port threats 5004
+127.0.0.1:5004
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml exec -T threats python -c import os; assert os.environ.get('JWT_SECRET'); assert os.environ['DATABASE_URL'] == 'sqlite:////data/security_incidents.db'; print('Required signing configuration present; SQLite configured under /data')
+Required signing configuration present; SQLite configured under /data
+Exit code: 0
+GET http://127.0.0.1:5004/ready
+HTTP 200
+{"checks": {"database": true, "users": true}, "ready": true, "service": "threats"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 20 threats
+threats-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Starting gunicorn 27.0.1
+threats-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Listening at: http://0.0.0.0:5004 (1)
+threats-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Using worker: gthread
+threats-1  | [2026-12-02 11:39:30 +0000] [7] [INFO] Booting worker with pid: 7
+threats-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+threats-1  | 172.22.0.2 - - [02/Dec/2026:11:39:34 +0000] "GET /health HTTP/1.1" 200 108 "-" "python-requests/2.34.2"
+threats-1  | 127.0.0.1 - - [02/Dec/2026:11:39:35 +0000] "GET /ready HTTP/1.1" 200 121 "-" "Python-urllib/3.11"
+threats-1  | 172.22.0.1 - - [02/Dec/2026:11:39:39 +0000] "POST /threats HTTP/1.1" 201 265 "-" "python-requests/2.34.2"
+threats-1  | 172.22.0.2 - - [02/Dec/2026:11:39:39 +0000] "GET /threats HTTP/1.1" 200 4905 "-" "python-requests/2.34.2"
+threats-1  | 172.22.0.1 - - [02/Dec/2026:11:39:41 +0000] "GET /ready HTTP/1.1" 200 121 "-" "python-requests/2.34.2"
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml stop threats
+ Container tatiana-sprint2-threats-1  Stopping
+ Container tatiana-sprint2-threats-1  Stopped
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -a threats
+NAME                        IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+tatiana-sprint2-threats-1   security-threats:2.0.0   "gunicorn --bind 0.0…"   threats   24 seconds ago   Exited (0) 1 second ago
+Exit code: 0
+GET http://127.0.0.1:5004/health -> connection unavailable
+GET http://127.0.0.1:5006/ready
+HTTP 503
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": false, "users": true, "vulnerabilities": true}, "ready": false, "service": "reports"}
+GET http://127.0.0.1:5006/reports/summary
+HTTP 503
+$ docker compose -f compose.tatiana.yaml start threats
+ Container tatiana-sprint2-initialize-1  Starting
+ Container tatiana-sprint2-initialize-1  Started
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-threats-1  Starting
+ Container tatiana-sprint2-threats-1  Started
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build -d --wait --wait-timeout 90 threats
+ Container tatiana-sprint2-threats-1  Running
+ Container tatiana-sprint2-threats-1  Waiting
+ Container tatiana-sprint2-threats-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q threats
+00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b
+00372c819699e004338fd29b51a101f4bdcd881ad5a1ce20ac8e3ec9844d080b healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port threats 5004
+127.0.0.1:5004
+Exit code: 0
+GET http://127.0.0.1:5004/ready
+HTTP 200
+{"checks": {"database": true, "users": true}, "ready": true, "service": "threats"}
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build --force-recreate -d --wait --wait-timeout 90 threats
+ Container tatiana-sprint2-threats-1  Recreate
+ Container tatiana-sprint2-threats-1  Recreated
+ Container tatiana-sprint2-threats-1  Starting
+ Container tatiana-sprint2-threats-1  Started
+ Container tatiana-sprint2-threats-1  Waiting
+ Container tatiana-sprint2-threats-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q threats
+66806dba033d0b25ea30cc4dbb21212161bf0a5b9f2fa0c1e2501886cad1fc83
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 66806dba033d0b25ea30cc4dbb21212161bf0a5b9f2fa0c1e2501886cad1fc83
+66806dba033d0b25ea30cc4dbb21212161bf0a5b9f2fa0c1e2501886cad1fc83 healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port threats 5004
+127.0.0.1:5004
+Exit code: 0
+Container ID changed: 00372c819699 -> 66806dba033d
+GET http://127.0.0.1:5004/ready
+HTTP 200
+{"checks": {"database": true, "users": true}, "ready": true, "service": "threats"}
+GET http://127.0.0.1:5004/threats/22
+HTTP 200
+{"id": 22, "threat_value": "docker-e21cb6ab46.example"}
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 12 threats
+threats-1  | [2026-12-02 11:40:10 +0000] [1] [INFO] Starting gunicorn 27.0.1
+threats-1  | [2026-12-02 11:40:10 +0000] [1] [INFO] Listening at: http://0.0.0.0:5004 (1)
+threats-1  | [2026-12-02 11:40:10 +0000] [1] [INFO] Using worker: gthread
+threats-1  | [2026-12-02 11:40:10 +0000] [7] [INFO] Booting worker with pid: 7
+threats-1  | [2026-12-02 11:40:10 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+threats-1  | 127.0.0.1 - - [02/Dec/2026:11:40:15 +0000] "GET /ready HTTP/1.1" 200 121 "-" "Python-urllib/3.11"
+threats-1  | 172.22.0.1 - - [02/Dec/2026:11:40:16 +0000] "GET /ready HTTP/1.1" 200 121 "-" "python-requests/2.34.2"
+threats-1  | 172.22.0.1 - - [02/Dec/2026:11:40:16 +0000] "GET /threats/22 HTTP/1.1" 200 267 "-" "python-requests/2.34.2"
+threats-1  | 172.22.0.2 - - [02/Dec/2026:11:40:16 +0000] "GET /health HTTP/1.1" 200 108 "-" "python-requests/2.34.2"
+Exit code: 0
+threats: PASS
+
+=== reports: readiness, stop/start, recreation and persistence ===
+$ docker compose -f compose.tatiana.yaml ps -q reports
+a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6
+a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6 healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port reports 5006
+127.0.0.1:5006
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml exec -T reports python -c import os; assert os.environ.get('JWT_SECRET'); assert os.environ['DATABASE_URL'] == 'sqlite:////data/security_incidents.db'; print('Required signing configuration present; SQLite configured under /data')
+Required signing configuration present; SQLite configured under /data
+Exit code: 0
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 20 reports
+reports-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Starting gunicorn 27.0.1
+reports-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Listening at: http://0.0.0.0:5006 (1)
+reports-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Using worker: gthread
+reports-1  | [2026-12-02 11:39:30 +0000] [7] [INFO] Booting worker with pid: 7
+reports-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+reports-1  | 127.0.0.1 - - [02/Dec/2026:11:39:34 +0000] "GET /ready HTTP/1.1" 200 202 "-" "Python-urllib/3.11"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:39:39 +0000] "GET /reports/summary HTTP/1.1" 200 1803 "-" "python-requests/2.34.2"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:39:51 +0000] "GET /ready HTTP/1.1" 503 228 "-" "python-requests/2.34.2"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:39:55 +0000] "GET /reports/summary HTTP/1.1" 503 94 "-" "python-requests/2.34.2"
+reports-1  | 127.0.0.1 - - [02/Dec/2026:11:39:59 +0000] "GET /ready HTTP/1.1" 503 228 "-" "Python-urllib/3.11"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:40:16 +0000] "GET /ready HTTP/1.1" 200 202 "-" "python-requests/2.34.2"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:40:19 +0000] "GET /ready HTTP/1.1" 200 202 "-" "python-requests/2.34.2"
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml stop reports
+ Container tatiana-sprint2-reports-1  Stopping
+ Container tatiana-sprint2-reports-1  Stopped
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -a reports
+NAME                        IMAGE                    COMMAND                  SERVICE   CREATED              STATUS                    PORTS
+tatiana-sprint2-reports-1   security-reports:2.0.0   "gunicorn --bind 0.0…"   reports   About a minute ago   Exited (0) 1 second ago
+Exit code: 0
+GET http://127.0.0.1:5006/health -> connection unavailable
+$ docker compose -f compose.tatiana.yaml start reports
+ Container tatiana-sprint2-initialize-1  Starting
+ Container tatiana-sprint2-initialize-1  Started
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-reports-1  Starting
+ Container tatiana-sprint2-reports-1  Started
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build -d --wait --wait-timeout 90 reports
+ Container tatiana-sprint2-reports-1  Running
+ Container tatiana-sprint2-reports-1  Waiting
+ Container tatiana-sprint2-reports-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q reports
+a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6
+a376a8c6e053ba5b88d097890be7dff09736a07baaac23c9a2f236051daea0e6 healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port reports 5006
+127.0.0.1:5006
+Exit code: 0
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build --force-recreate -d --wait --wait-timeout 90 reports
+ Container tatiana-sprint2-reports-1  Recreate
+ Container tatiana-sprint2-reports-1  Recreated
+ Container tatiana-sprint2-reports-1  Starting
+ Container tatiana-sprint2-reports-1  Started
+ Container tatiana-sprint2-reports-1  Waiting
+ Container tatiana-sprint2-reports-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q reports
+a087155f0211ca5c3d12a8e5d39e4265681f58501da1d82fbd2ce765c8dffeb7
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} a087155f0211ca5c3d12a8e5d39e4265681f58501da1d82fbd2ce765c8dffeb7
+a087155f0211ca5c3d12a8e5d39e4265681f58501da1d82fbd2ce765c8dffeb7 healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port reports 5006
+127.0.0.1:5006
+Exit code: 0
+Container ID changed: a376a8c6e053 -> a087155f0211
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+GET http://127.0.0.1:5006/reports/summary
+HTTP 200
+{"assets": 4, "critical_threats": 5, "critical_vulnerabilities": 5, "open_incidents": 4, "users": 7}
+GET http://127.0.0.1:5005/logs
+HTTP 200
+Reports audit record id=10 still present after recreation.
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 12 reports
+reports-1  | [2026-12-02 11:40:40 +0000] [1] [INFO] Starting gunicorn 27.0.1
+reports-1  | [2026-12-02 11:40:40 +0000] [1] [INFO] Listening at: http://0.0.0.0:5006 (1)
+reports-1  | [2026-12-02 11:40:40 +0000] [1] [INFO] Using worker: gthread
+reports-1  | [2026-12-02 11:40:40 +0000] [6] [INFO] Booting worker with pid: 6
+reports-1  | [2026-12-02 11:40:40 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+reports-1  | 127.0.0.1 - - [02/Dec/2026:11:40:45 +0000] "GET /ready HTTP/1.1" 200 202 "-" "Python-urllib/3.11"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:40:46 +0000] "GET /ready HTTP/1.1" 200 202 "-" "python-requests/2.34.2"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:40:46 +0000] "GET /reports/summary HTTP/1.1" 200 1988 "-" "python-requests/2.34.2"
+reports-1  | 172.22.0.1 - - [02/Dec/2026:11:40:46 +0000] "GET /ready HTTP/1.1" 200 202 "-" "python-requests/2.34.2"
+Exit code: 0
+reports: PASS
+
+=== vulnerabilities: readiness, stop/start, recreation and persistence ===
+$ docker compose -f compose.tatiana.yaml ps -q vulnerabilities
+505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a
+505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port vulnerabilities 5007
+127.0.0.1:5007
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml exec -T vulnerabilities python -c import os; assert os.environ.get('JWT_SECRET'); assert os.environ['DATABASE_URL'] == 'sqlite:////data/security_incidents.db'; print('Required signing configuration present; SQLite configured under /data')
+Required signing configuration present; SQLite configured under /data
+Exit code: 0
+GET http://127.0.0.1:5007/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "users": true}, "ready": true, "service": "vulnerabilities"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 20 vulnerabilities
+vulnerabilities-1  | [2026-12-02 11:39:30 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:39:34 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 127.0.0.1 - - [02/Dec/2026:11:39:35 +0000] "GET /ready HTTP/1.1" 200 143 "-" "Python-urllib/3.11"
+vulnerabilities-1  | 172.22.0.1 - - [02/Dec/2026:11:39:39 +0000] "POST /vulnerabilities HTTP/1.1" 201 414 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:39:39 +0000] "GET /vulnerabilities HTTP/1.1" 200 8614 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:39:51 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:39:51 +0000] "GET /vulnerabilities HTTP/1.1" 200 8614 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 127.0.0.1 - - [02/Dec/2026:11:39:55 +0000] "GET /ready HTTP/1.1" 200 143 "-" "Python-urllib/3.11"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:39:59 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:16 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 127.0.0.1 - - [02/Dec/2026:11:40:16 +0000] "GET /ready HTTP/1.1" 200 143 "-" "Python-urllib/3.11"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:19 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:34 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:36 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 127.0.0.1 - - [02/Dec/2026:11:40:37 +0000] "GET /ready HTTP/1.1" 200 143 "-" "Python-urllib/3.11"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:44 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:46 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:46 +0000] "GET /vulnerabilities HTTP/1.1" 200 8614 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:40:46 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.1 - - [02/Dec/2026:11:40:48 +0000] "GET /ready HTTP/1.1" 200 143 "-" "python-requests/2.34.2"
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml stop vulnerabilities
+ Container tatiana-sprint2-vulnerabilities-1  Stopping
+ Container tatiana-sprint2-vulnerabilities-1  Stopped
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -a vulnerabilities
+NAME                                IMAGE                            COMMAND                  SERVICE           CREATED              STATUS                    PORTS
+tatiana-sprint2-vulnerabilities-1   security-vulnerabilities:2.0.0   "gunicorn --bind 0.0…"   vulnerabilities   About a minute ago   Exited (0) 1 second ago
+Exit code: 0
+GET http://127.0.0.1:5007/health -> connection unavailable
+GET http://127.0.0.1:5006/ready
+HTTP 503
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": false}, "ready": false, "service": "reports"}
+GET http://127.0.0.1:5006/reports/summary
+HTTP 503
+$ docker compose -f compose.tatiana.yaml start vulnerabilities
+ Container tatiana-sprint2-initialize-1  Starting
+ Container tatiana-sprint2-initialize-1  Started
+ Container tatiana-sprint2-initialize-1  Waiting
+ Container tatiana-sprint2-initialize-1  Exited
+ Container tatiana-sprint2-vulnerabilities-1  Starting
+ Container tatiana-sprint2-vulnerabilities-1  Started
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build -d --wait --wait-timeout 90 vulnerabilities
+ Container tatiana-sprint2-vulnerabilities-1  Running
+ Container tatiana-sprint2-vulnerabilities-1  Waiting
+ Container tatiana-sprint2-vulnerabilities-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q vulnerabilities
+505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a
+505a3c4602de4ce43c6ea6462b19c18031566d6eb33b177fe876bfbe07aa313a healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port vulnerabilities 5007
+127.0.0.1:5007
+Exit code: 0
+GET http://127.0.0.1:5007/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "users": true}, "ready": true, "service": "vulnerabilities"}
+$ docker compose -f compose.tatiana.yaml up --no-deps --no-build --force-recreate -d --wait --wait-timeout 90 vulnerabilities
+ Container tatiana-sprint2-vulnerabilities-1  Recreate
+ Container tatiana-sprint2-vulnerabilities-1  Recreated
+ Container tatiana-sprint2-vulnerabilities-1  Starting
+ Container tatiana-sprint2-vulnerabilities-1  Started
+ Container tatiana-sprint2-vulnerabilities-1  Waiting
+ Container tatiana-sprint2-vulnerabilities-1  Healthy
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml ps -q vulnerabilities
+6927ef7fc7ef599c4d652a5de4914982d3d883d04842030bb8b5935dd9af9fa4
+Exit code: 0
+$ docker inspect --format {{.Id}} {{.State.Health.Status}} {{.Config.User}} {{range .Mounts}}{{.Type}}:{{.Name}}:{{.Destination}}:{{.RW}}{{end}} 6927ef7fc7ef599c4d652a5de4914982d3d883d04842030bb8b5935dd9af9fa4
+6927ef7fc7ef599c4d652a5de4914982d3d883d04842030bb8b5935dd9af9fa4 healthy app volume:tatiana-sprint2_security-data:/data:true
+Exit code: 0
+$ docker compose -f compose.tatiana.yaml port vulnerabilities 5007
+127.0.0.1:5007
+Exit code: 0
+Container ID changed: 505a3c4602de -> 6927ef7fc7ef
+GET http://127.0.0.1:5007/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "users": true}, "ready": true, "service": "vulnerabilities"}
+GET http://127.0.0.1:5007/vulnerabilities/22
+HTTP 200
+{"asset_id": 1, "id": 22, "title": "Docker verification e21cb6ab46"}
+GET http://127.0.0.1:5006/ready
+HTTP 200
+{"checks": {"assets": true, "database": true, "incidents": true, "logs": true, "threats": true, "users": true, "vulnerabilities": true}, "ready": true, "service": "reports"}
+$ docker compose -f compose.tatiana.yaml logs --no-color --tail 12 vulnerabilities
+vulnerabilities-1  | [2026-12-02 11:41:15 +0000] [1] [INFO] Starting gunicorn 27.0.1
+vulnerabilities-1  | [2026-12-02 11:41:15 +0000] [1] [INFO] Listening at: http://0.0.0.0:5007 (1)
+vulnerabilities-1  | [2026-12-02 11:41:15 +0000] [1] [INFO] Using worker: gthread
+vulnerabilities-1  | [2026-12-02 11:41:15 +0000] [7] [INFO] Booting worker with pid: 7
+vulnerabilities-1  | [2026-12-02 11:41:16 +0000] [1] [INFO] Control socket listening at /home/app/.gunicorn/gunicorn.ctl
+vulnerabilities-1  | 127.0.0.1 - - [02/Dec/2026:11:41:20 +0000] "GET /ready HTTP/1.1" 200 143 "-" "Python-urllib/3.11"
+vulnerabilities-1  | 172.22.0.1 - - [02/Dec/2026:11:41:22 +0000] "GET /ready HTTP/1.1" 200 143 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.1 - - [02/Dec/2026:11:41:22 +0000] "GET /vulnerabilities/22 HTTP/1.1" 200 416 "-" "python-requests/2.34.2"
+vulnerabilities-1  | 172.22.0.2 - - [02/Dec/2026:11:41:22 +0000] "GET /health HTTP/1.1" 200 124 "-" "python-requests/2.34.2"
+Exit code: 0
+vulnerabilities: PASS
+GET http://127.0.0.1:5006/reports/summary
+HTTP 200
+{"assets": 4, "critical_threats": 5, "critical_vulnerabilities": 5, "open_incidents": 4, "users": 7}
+$ docker compose -f compose.tatiana.yaml ps -a
+NAME                                IMAGE                            COMMAND                  SERVICE           CREATED              STATUS                        PORTS
+tatiana-sprint2-assets-1            security-dependencies:2.0.0      "gunicorn --bind 0.0…"   assets            2 minutes ago        Up About a minute (healthy)   127.0.0.1:15002->5002/tcp
+tatiana-sprint2-incidents-1         security-dependencies:2.0.0      "gunicorn --bind 0.0…"   incidents         2 minutes ago        Up About a minute (healthy)   127.0.0.1:15003->5003/tcp
+tatiana-sprint2-initialize-1        security-dependencies:2.0.0      "python -m database.…"   initialize        2 minutes ago        Exited (0) 19 seconds ago
+tatiana-sprint2-logs-1              security-dependencies:2.0.0      "gunicorn --bind 0.0…"   logs              2 minutes ago        Up About a minute (healthy)   127.0.0.1:5005->5005/tcp
+tatiana-sprint2-notifications-1     security-dependencies:2.0.0      "gunicorn --bind 0.0…"   notifications     2 minutes ago        Up About a minute (healthy)   127.0.0.1:5008->5008/tcp
+tatiana-sprint2-reports-1           security-reports:2.0.0           "gunicorn --bind 0.0…"   reports           48 seconds ago       Up 44 seconds (healthy)       127.0.0.1:5006->5006/tcp
+tatiana-sprint2-threats-1           security-threats:2.0.0           "gunicorn --bind 0.0…"   threats           About a minute ago   Up About a minute (healthy)   127.0.0.1:5004->5004/tcp
+tatiana-sprint2-users-1             security-dependencies:2.0.0      "gunicorn --bind 0.0…"   users             2 minutes ago        Up About a minute (healthy)   127.0.0.1:15001->5001/tcp
+tatiana-sprint2-vulnerabilities-1   security-vulnerabilities:2.0.0   "gunicorn --bind 0.0…"   vulnerabilities   11 seconds ago       Up 8 seconds (healthy)        127.0.0.1:5007->5007/tcp
+Exit code: 0
+All three services passed; Compose stack and named volume remain available.

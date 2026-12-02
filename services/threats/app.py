@@ -1,9 +1,10 @@
 """Flask application for the threats service."""
 
 from flask import Flask
+from common.operations import install_operations
 
 from common.db import init_db
-from common.errors import register_error_handlers
+from common.runtime_errors import register_runtime_errors
 from services.threats.routes import blueprint
 
 
@@ -11,8 +12,9 @@ def create_app():
     app = Flask(__name__)
     import common.models  # noqa: F401
     init_db(app)
-    register_error_handlers(app)
+    register_runtime_errors(app)
     app.register_blueprint(blueprint)
+    install_operations(app, "threats")
     return app
 
 

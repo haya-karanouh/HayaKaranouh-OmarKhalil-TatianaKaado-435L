@@ -1,10 +1,13 @@
 .git
 .env
 .env.*
+secrets
 .venv
-.sprint2-deps
 **/__pycache__
-**/target
-**/*.db
+**/*.pyc
+database/*.db*
 evidence
-**/.pybuilder
+reports
+artifacts
+*.docx
+*.pdf
