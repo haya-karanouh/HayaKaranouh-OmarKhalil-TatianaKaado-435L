@@ -1,0 +1,191 @@
+Database ready. 7 development users are available.
+Temporary database initialized; existing demonstration data is untouched.
+users: http://127.0.0.1:6001
+assets: http://127.0.0.1:6002
+incidents: http://127.0.0.1:6003
+logs: http://127.0.0.1:6005
+notifications: http://127.0.0.1:6008
+threats: http://127.0.0.1:6004
+reports: http://127.0.0.1:6006
+vulnerabilities: http://127.0.0.1:6007
+127.0.0.1 - - [01/Dec/2026 20:14:53] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:53] "POST /users/login HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "POST /users/login HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[31m[1mPOST /threats HTTP/1.1[0m" 400 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[31m[1mGET /threats HTTP/1.1[0m" 401 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[31m[1mGET /threats HTTP/1.1[0m" 403 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[33mGET /threats/999999 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:14:54,233] ERROR in errors: Unhandled request error
+Traceback (most recent call last):
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 81, in inject_fault
+    return fail()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/common/auth.py", line 61, in wrapped
+    return route_function(*args, **kwargs)
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 77, in fail
+    raise RuntimeError('Private diagnostic detail from controlled demo fault')
+RuntimeError: Private diagnostic detail from controlled demo fault
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[35m[1mGET /threats HTTP/1.1[0m" 500 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:14:54,249] WARNING in runtime_errors: Database temporarily unavailable
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[35m[1mGET /threats HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[35m[1mGET /ready HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "[31m[1mGET /threats HTTP/1.1[0m" 429 -
+127.0.0.1 - - [01/Dec/2026 20:14:54] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:56] "GET /threats HTTP/1.1" 200 -
+threats: HTTP status contract, real dependency stop/recovery and throttling verified
+127.0.0.1 - - [01/Dec/2026 20:14:56] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:56] "GET /logs HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /incidents HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /reports/summary HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[31m[1mGET /reports/summary?unsupported=1 HTTP/1.1[0m" 400 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[31m[1mGET /reports/summary HTTP/1.1[0m" 401 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[31m[1mGET /reports/summary HTTP/1.1[0m" 403 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[33mGET /reports/missing HTTP/1.1[0m" 404 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:14:57,061] ERROR in errors: Unhandled request error
+Traceback (most recent call last):
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 81, in inject_fault
+    return fail()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/common/auth.py", line 61, in wrapped
+    return route_function(*args, **kwargs)
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 77, in fail
+    raise RuntimeError('Private diagnostic detail from controlled demo fault')
+RuntimeError: Private diagnostic detail from controlled demo fault
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mGET /reports/summary HTTP/1.1[0m" 500 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:14:57,074] WARNING in runtime_errors: Database temporarily unavailable
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mGET /reports/summary HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /incidents HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /logs HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /reports/summary HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mGET /ready HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /incidents HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /logs HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /reports/summary HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /incidents HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /logs HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /reports/summary HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "[31m[1mGET /reports/summary HTTP/1.1[0m" 429 -
+127.0.0.1 - - [01/Dec/2026 20:14:57] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /incidents HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /users HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /threats HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /logs HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:14:59] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /reports/summary HTTP/1.1" 200 -
+reports: HTTP status contract, real dependency stop/recovery and throttling verified
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[31m[1mPOST /vulnerabilities HTTP/1.1[0m" 400 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[31m[1mGET /vulnerabilities HTTP/1.1[0m" 401 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[35m[1mPOST /logs HTTP/1.1[0m" 201 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[31m[1mGET /vulnerabilities HTTP/1.1[0m" 403 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[33mGET /vulnerabilities/999999 HTTP/1.1[0m" 404 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:15:00,058] ERROR in errors: Unhandled request error
+Traceback (most recent call last):
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 915, in full_dispatch_request
+    rv = self.preprocess_request()
+  File "/private/tmp/sprint2-tools/lib/python3.13/site-packages/flask/app.py", line 1291, in preprocess_request
+    rv = self.ensure_sync(before_func)()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 81, in inject_fault
+    return fail()
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/common/auth.py", line 61, in wrapped
+    return route_function(*args, **kwargs)
+  File "/Users/tatianakaado/Downloads/Sprint 1/backend/scripts/demo_tatiana.py", line 77, in fail
+    raise RuntimeError('Private diagnostic detail from controlled demo fault')
+RuntimeError: Private diagnostic detail from controlled demo fault
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[35m[1mGET /vulnerabilities HTTP/1.1[0m" 500 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "POST /_demo/fault HTTP/1.1" 200 -
+[2026-12-01 20:15:00,067] WARNING in runtime_errors: Database temporarily unavailable
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[35m[1mGET /vulnerabilities HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "POST /_demo/fault HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[35m[1mGET /ready HTTP/1.1[0m" 503 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /ready HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /vulnerabilities HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "[31m[1mGET /vulnerabilities HTTP/1.1[0m" 429 -
+127.0.0.1 - - [01/Dec/2026 20:15:00] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:02] "GET /assets HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 20:15:02] "GET /vulnerabilities HTTP/1.1" 200 -
+vulnerabilities: HTTP status contract, real dependency stop/recovery and throttling verified

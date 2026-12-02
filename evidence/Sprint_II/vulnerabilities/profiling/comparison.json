@@ -1,0 +1,43 @@
+{
+  "service": "vulnerabilities",
+  "platform": "macOS-12.1-x86_64-i386-64bit-Mach-O",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "rows": 3000,
+  "repeat": 5,
+  "batches": 6,
+  "parity": true,
+  "dependency_fixture": "Deterministic payloads; 3 ms delay per call; no real network",
+  "baseline_commit": "41144c90d99a2a369f85ba316528b32acf05ef17",
+  "before": {
+    "median_ms": 66.77361270012625,
+    "batches_ms": [
+      72.79060119981295,
+      66.10961260012118,
+      70.4682732000947,
+      67.43761280013132,
+      59.301211799902376,
+      64.15103280014591
+    ],
+    "python_peak_mib": 6.329145431518555,
+    "rss_start_mib": 76.23828125,
+    "rss_peak_mib": 76.34765625,
+    "rss_delta_mib": 0.109375
+  },
+  "after": {
+    "median_ms": 51.36703079988365,
+    "batches_ms": [
+      50.08667340007378,
+      57.0277687998896,
+      49.96958599949721,
+      52.64738819969352,
+      50.0214710002183,
+      56.59481639959267
+    ],
+    "python_peak_mib": 3.2565746307373047,
+    "rss_start_mib": 76.62109375,
+    "rss_peak_mib": 76.62109375,
+    "rss_delta_mib": 0.0
+  },
+  "change_percent": 23.072859588161045
+}

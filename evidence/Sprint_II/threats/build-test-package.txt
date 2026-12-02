@@ -1,0 +1,101 @@
+Working directory: services/threats
+$ make build test package PYTHON=/private/tmp/sprint2-tools/bin/python PYB=/private/tmp/sprint2-tools/bin/pyb
+/private/tmp/sprint2-tools/bin/pyb build
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:09
+------------------------------------------------------------
+[INFO]  Building security-threats version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+[INFO]  Going to execute task build
+Validated Python modules for threats
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-threats
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+        Environments: 
+               Tasks: build [3 ms]
+Build finished at 2026-12-01 20:15:11
+Build took 1 seconds (1956 ms)
+/private/tmp/sprint2-tools/bin/pyb test
+...........................                                              [100%]/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d4062f0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d307f10>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d4057b0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d305f30>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.7-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+common/__init__.py                 0      0   100%
+common/auth.py                    38      5    87%   43-45, 56-57
+common/config.py                  14      0   100%
+common/constants.py               31      0   100%
+common/db.py                      13      0   100%
+common/errors.py                  30      0   100%
+common/models.py                 112      0   100%
+common/operations.py              68      1    99%   66
+common/runtime_errors.py          17      7    59%   16-22
+common/secure_config.py           12      0   100%
+common/serialization.py            3      1    67%   6
+common/service_client.py          21     14    33%   10-12, 17-20, 28-34, 39-45
+common/validators.py              57     18    68%   18, 24-26, 34, 38, 43, 55, 66, 70, 80, 84-90
+services/threats/__init__.py       0      0   100%
+services/threats/app.py           16      1    94%   24
+services/threats/routes.py        43      3    93%   27-28, 41
+services/threats/service.py       98     10    90%   31, 34, 54-56, 67, 69-70, 77, 106
+------------------------------------------------------------
+TOTAL                            573     60    90%
+Coverage XML written to file artifacts/threats/coverage.xml
+27 passed, 43 deselected in 1.66s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:11
+------------------------------------------------------------
+[INFO]  Building security-threats version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+[INFO]  Going to execute task test
+Validated Python modules for threats
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-threats
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+        Environments: 
+               Tasks: build [3 ms] test [3422 ms]
+Build finished at 2026-12-01 20:15:16
+Build took 5 seconds (5293 ms)
+/private/tmp/sprint2-tools/bin/pyb package
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:17
+------------------------------------------------------------
+[INFO]  Building security-threats version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+[INFO]  Going to execute task package
+Validated Python modules for threats
+Package: artifacts/threats/threats-2.0.0.tar.gz (10266 bytes)
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-threats
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/threats
+        Environments: 
+               Tasks: build [1 ms] package [92 ms]
+Build finished at 2026-12-01 20:15:19
+Build took 2 seconds (2742 ms)
+
+Exit code: 0

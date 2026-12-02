@@ -1,0 +1,23 @@
+         4869 function calls (4584 primitive calls) in 0.030 seconds
+
+   Ordered by: cumulative time
+   List reduced from 105 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       35    0.000    0.000    0.056    0.002 _base.py:612(result_iterator)
+       30    0.000    0.000    0.056    0.002 _base.py:314(_result_or_cancel)
+       30    0.000    0.000    0.055    0.002 _base.py:428(result)
+       75    0.001    0.000    0.038    0.001 threading.py:327(wait)
+        1    0.000    0.000    0.030    0.030 profile_service.py:58(elapsed)
+        5    0.000    0.000    0.030    0.006 profile_service.py:120(run)
+        5    0.000    0.000    0.030    0.006 service.py:49(summary)
+        5    0.000    0.000    0.030    0.006 _base.py:646(__exit__)
+        5    0.000    0.000    0.029    0.006 thread.py:220(shutdown)
+       30    0.000    0.000    0.029    0.001 threading.py:1058(join)
+       30    0.000    0.000    0.029    0.001 {method 'join' of '_thread._ThreadHandle' objects}
+     30/5    0.000    0.000    0.028    0.006 threading.py:1000(_bootstrap)
+     30/5    0.000    0.000    0.028    0.006 threading.py:1027(_bootstrap_inner)
+     30/5    0.001    0.000    0.028    0.006 threading.py:983(run)
+     30/5    0.000    0.000    0.028    0.006 thread.py:70(_worker)
+
+

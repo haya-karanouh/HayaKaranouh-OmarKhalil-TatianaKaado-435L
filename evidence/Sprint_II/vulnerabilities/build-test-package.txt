@@ -1,0 +1,95 @@
+Working directory: services/vulnerabilities
+$ make build test package PYTHON=/private/tmp/sprint2-tools/bin/python PYB=/private/tmp/sprint2-tools/bin/pyb
+/private/tmp/sprint2-tools/bin/pyb build
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:30
+------------------------------------------------------------
+[INFO]  Building security-vulnerabilities version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+[INFO]  Going to execute task build
+Validated Python modules for vulnerabilities
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-vulnerabilities
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+        Environments: 
+               Tasks: build [4 ms]
+Build finished at 2026-12-01 20:15:33
+Build took 2 seconds (2975 ms)
+/private/tmp/sprint2-tools/bin/pyb test
+.......................................                                  [100%]/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e02e5c0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/sprint2-tools/lib/python3.13/site-packages/_pytest/unraisableexception.py:33: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10e02eb60>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.7-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+common/__init__.py                         0      0   100%
+common/auth.py                            38      5    87%   43-45, 56-57
+common/config.py                          14      0   100%
+common/constants.py                       31      0   100%
+common/db.py                              13      0   100%
+common/errors.py                          30      0   100%
+common/models.py                         112      0   100%
+common/operations.py                      68      1    99%   66
+common/runtime_errors.py                  17      7    59%   16-22
+common/secure_config.py                   12      0   100%
+common/serialization.py                    3      0   100%
+common/service_client.py                  21     14    33%   10-12, 17-20, 28-34, 39-45
+common/validators.py                      57     22    61%   18, 24-26, 34, 38, 43, 47-50, 54-58, 62, 66, 70, 85, 89-90
+services/vulnerabilities/__init__.py       0      0   100%
+services/vulnerabilities/app.py           16      1    94%   24
+services/vulnerabilities/routes.py        43      3    93%   27-28, 41
+services/vulnerabilities/service.py      155     19    88%   26, 28-29, 36, 38-39, 48, 57, 59, 61, 65, 72, 114, 127, 143, 147, 152, 156, 166
+--------------------------------------------------------------------
+TOTAL                                    630     72    89%
+Coverage XML written to file artifacts/vulnerabilities/coverage.xml
+39 passed, 31 deselected in 2.81s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:33
+------------------------------------------------------------
+[INFO]  Building security-vulnerabilities version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+[INFO]  Going to execute task test
+Validated Python modules for vulnerabilities
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-vulnerabilities
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+        Environments: 
+               Tasks: build [4 ms] test [6465 ms]
+Build finished at 2026-12-01 20:15:42
+Build took 8 seconds (8823 ms)
+/private/tmp/sprint2-tools/bin/pyb package
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:42
+------------------------------------------------------------
+[INFO]  Building security-vulnerabilities version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+[INFO]  Going to execute task package
+Validated Python modules for vulnerabilities
+Package: artifacts/vulnerabilities/vulnerabilities-2.0.0.tar.gz (11141 bytes)
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-vulnerabilities
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities
+        Environments: 
+               Tasks: build [2 ms] package [252 ms]
+Build finished at 2026-12-01 20:15:44
+Build took 1 seconds (1885 ms)
+
+Exit code: 0
