@@ -1,0 +1,56 @@
+TATIANA — SCREENSHOTS AND FINAL SUBMISSION
+
+CURRENT REVIEW
+Omar's Docker changes are on sprint2/tatiana-kaado through be80539.
+His execution.log records successful builds, healthy containers, network/volume inspection, API calls, stop/start, actual dependency failures, container recreation and persistent records for all three services.
+The repository regression suite passed 90 tests during this review.
+The four Docker PNGs are formatted execution-log excerpts, not direct terminal/Docker Desktop screenshots. The assignment demands actual execution screenshots: ask Omar for direct captures, and confirm the instructor accepts execution on his machine where the brief specifies each student's own environment.
+The saved run used dependency host ports 15001–15003. Current defaults are 25001–25003; rerun the deployment checks with those defaults (or explicitly document the tested overrides).
+
+YOUR POSTMAN CAPTURES
+Use the Sprint II collection, not the old Sprint I collection.
+Use the isolated demo for controlled 500/503 cases; these control routes do not exist in the normal Docker apps.
+For EACH of threats, reports and vulnerabilities capture:
+- HTTP 200 success, 400 invalid input, 401 missing token, 403 wrong role, 404 missing resource/route, 500 controlled unexpected failure, 503 unavailability, and recovery after the fault.
+- Rate limiting: permitted requests, 429 with Retry-After, and a successful request after the window; record the configured limit/window separately.
+- Readiness: 200 when healthy, 503 while an actual required dependency is stopped, and 200 after restart. Include liveness during the outage where applicable.
+Capture the method/URL, relevant request body, HTTP status and readable response body. Do not expose full JWTs or secret keys.
+Suggested filenames: threats-http-400.png, reports-http-503.png, vulnerabilities-rate-429.png, threats-readiness-outage.png. Use distinct filenames for every capture.
+The collection currently has a separate rate-limit folder for Threats only. Apply the documented per-service settings and corresponding URLs for Reports/Vulnerabilities as described in RUN_SPRINT_II.txt; importing the collection alone does not complete every enhancement demonstration.
+
+UPLOAD ALL SCREENSHOTS USING THE GITHUB WEBSITE
+1. Open https://github.com/haya-karanouh/HayaKaranouh-OmarKhalil-TatianaKaado-435L/tree/sprint2/tatiana-kaado
+2. Confirm the branch selector says sprint2/tatiana-kaado, not main or Omar's branch.
+3. Open evidence > Sprint_II > postman.
+4. Choose Add file > Upload files. Drag your screenshot files into the upload area. If necessary use several batches.
+5. Enter a meaningful message, e.g. Add Tatiana Sprint II Postman HTTP evidence. Commit directly to sprint2/tatiana-kaado.
+6. Reopen several images on GitHub to verify they uploaded correctly and are readable.
+7. Upload GitHub history screenshots into evidence/Sprint_II as well, with clear filenames such as github-sprint1-history.png and github-tatiana-sprint2-history.png.
+
+PUT THE IMAGES INSIDE THE WORD REPORT TOO — MANDATORY
+Uploading a folder alone does NOT meet the report requirement.
+Option A: Insert your images directly in the Word report beside the relevant explanation, add full captions, update the table of contents, then upload the revised DOCX to reports/ on the same branch. Keep your own edited copy; rerunning the generator without manifests would omit manually inserted images.
+Option B: Register each screenshot in reports/postman-manifest.json, pull those files locally and regenerate the report. The file must be a JSON array. Example:
+[
+  {
+    "service": "threats",
+    "section": "http",
+    "file": "evidence/Sprint_II/postman/threats-http-400.png",
+    "caption": "Tatiana Kaado — Threat Intelligence — Requirement 5 — Missing fields return HTTP 400",
+    "explanation": "An empty JSON request is rejected before a threat is stored."
+  }
+]
+Add one object per screenshot, separated by commas. service must be threats, reports or vulnerabilities. section must be http, rate or readiness, so the generator inserts the image beside the appropriate explanation. Use reports/github-manifest.json for GitHub screenshots; its entries use service=all and require file, caption and explanation.
+After pulling the latest branch, run from backend:
+python -m scripts.make_tatiana_report --reuse-existing-figures
+Open reports/Tatiana_Kaado_Sprint_II_Report.docx. Review placement, captions, all pending statements, and refresh the automatic table of contents. Upload the updated manifests and DOCX to the same GitHub branch.
+You can ask for help integrating your screenshots after uploading them; do not put any signing secret in your message.
+
+FINAL CHECK BEFORE SUBMISSION
+- Actual Docker execution screenshots and confirmation of the latest port configuration.
+- Your HTTP, rate-limit and readiness captures, embedded beside explanations.
+- Secure configuration evidence: private configuration/rotation demonstration plus old-token rejection and new-token success where demonstrated. Do not expose the keys. Postman alone does not prove file permissions or environment configuration.
+- GitHub history screenshots for Sprint I and Sprint II embedded in the report.
+- Preserve build/test/profiling evidence and inspect all captions and TOC.
+- Remove only pending statements whose requirements have actually been satisfied.
+- Submit the Sprint II Word report, unchanged Sprint I Word report and team/repository text file as separate items. No combined ZIP.
