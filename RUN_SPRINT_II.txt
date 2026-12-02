@@ -38,7 +38,7 @@ python -m scripts.check_deployment
 python -m scripts.capture_tatiana_docker
 Or: docker compose -f compose.tatiana.yaml up --build -d --wait
 The three service images run non-root, bind unique loopback host ports, use Compose DNS and share a persistent named SQLite volume. Supporting service code is unchanged.
-If another stack uses ports 5001–5003, set TATIANA_USERS_HOST_PORT=15001, TATIANA_ASSETS_HOST_PORT=15002 and TATIANA_INCIDENTS_HOST_PORT=15003 in your shell or local .env before running these commands. Docker host ports 5004, 5006 and 5007 are fixed.
+To run alongside Omar’s Docker stack and Postman demo, set TATIANA_USERS_HOST_PORT=25001, TATIANA_ASSETS_HOST_PORT=25002 and TATIANA_INCIDENTS_HOST_PORT=25003 in your shell or local .env before running these commands. Omar’s Postman demo uses 15001–15003, 15005 and 15009. Tatiana’s Docker host ports 5004, 5006 and 5007 are fixed.
 Stop with: docker compose -f compose.tatiana.yaml down
 Do not add --volumes unless you intentionally want to delete the demonstration database.
 Docker execution was verified on Omar Khalil’s machine. See evidence/Sprint_II/docker/execution.log and reports/docker-manifest.json. The capture script creates synthetic records in the demonstration database and stops, starts and recreates each assigned container. Run it against the local demonstration stack.
