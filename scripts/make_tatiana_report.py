@@ -87,10 +87,10 @@ class Report:
                            key=lambda path: int(path.stem.rsplit('-', 1)[1]))
         for i,path in enumerate(paths or output_images(name,title,text)):
             self.figure(path,f'Tatiana Kaado — {service} — {requirement} — {title}'+(f' (part {i+1})' if i else ''),explanation if i==0 else None)
-    def external(self,kind,service):
+    def external(self,kind,service,section=None):
         path=REPORTS/(kind+'-manifest.json')
         entries=json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
-        selected=[e for e in entries if e.get('service') in (service,'all')]
+        selected=[e for e in entries if e.get('service') in (service,'all') and (section is None or e.get('section','http') == section)]
         for entry in selected:
             target=ROOT/entry['file']
             if not target.is_file():raise FileNotFoundError(target)
@@ -206,7 +206,7 @@ def main():
         r.p('On Omar Khalil’s Windows machine, Docker Desktop built the three service images and the shared dependency image. The seeded initializer exited successfully and the eight runtime containers reached healthy status. Users, Assets and Incidents used host ports 15001–15003 to coexist with Omar’s stack. Compose DNS continued to use ports 5001–5003 inside Tatiana’s bridge network.')
         r.p('The current Compose defaults publish those dependencies on 25001–25003. This leaves 15001–15003 available for Omar’s Postman demo. The screenshots and transcript preserve the original verification run.')
         r.p('The authenticated Reports summary demonstrates calls to six Compose peers. Stopping Threats or Vulnerabilities made Reports readiness and summary return HTTP 503. Both recovered after the stopped service returned. Each assigned service was stopped, started and replaced. The Threats and Vulnerabilities records and the Reports audit entry stayed available through the shared named volume.')
-        r.p('The complete command output, access logs and HTTP verification are in evidence/Sprint_II/docker/execution.log. Captures show excerpts from that transcript. The host regression suite passed all 90 tests.')
+        r.p('The complete command output, access logs and HTTP verification are in evidence/Sprint_II/docker/execution.log. The four Docker images are formatted transcript excerpts, not screenshots of a terminal or Docker Desktop. Obtain direct execution screenshots if required by the course’s screenshot rules. The host regression suite passed all 90 tests.')
         r.external('docker','deployment')
     for service,name in NAMES.items():
         r.h(name+' deployment evidence',2)
@@ -246,18 +246,15 @@ def main():
     r.p('Tatiana’s app factories register the new validation/error extensions. Validation now returns 400 in these services. Unexpected errors retain a generic Internal server error body, while diagnostic details remain in local server logs. The demo injects faults only in its own loopback process; normal deployed app entrypoints contain no fault-control route.')
     for service,name in NAMES.items():
         r.h(name+' status-code execution',2)
-        entries=json.loads((EVIDENCE/service/'http-execution.json').read_text(encoding='utf-8'))
-        selected=[e for e in entries if e['status'] in [400,401,403,404,500] or (e['status']==503 and '/ready' not in e['request'])]
-        r.output(service+'-http','Real local HTTP responses',api_text(selected),name,'5 — HTTP errors','These requests were actually sent to the isolated services over loopback. Tokens are omitted from the transcript. This rendered HTTP transcript is supplemental and is not labeled as a Postman screenshot.')
-        if not r.external('postman',service):
+        if not r.external('postman',service,'http'):
             r.p('PENDING — Tatiana’s own Postman screenshots for '+name+'. Use postman/TatianaKaado-Sprint2.postman_collection.json and the demo instructions in RUN_SPRINT_II.txt. Each screenshot must show the request, returned status and response body. Insert via reports/postman-manifest.json; no earlier generated Postman images are reused.')
 
     r.page();r.h('6. Professional cybersecurity enhancements')
     r.h('6.1 Rate limiting and throttling',2)
     r.p('Owner: Tatiana Kaado. Targets: all three assigned services. A thread-safe fixed-window limiter counts requests by socket peer address; it ignores untrusted X-Forwarded-For. RATE_LIMIT and RATE_WINDOW_SECONDS configure defaults, and THREATS_RATE_LIMIT, REPORTS_RATE_LIMIT and VULNERABILITIES_RATE_LIMIT override per-service quotas. A bounded bucket map prevents unbounded memory growth and refuses new peers when full rather than evicting an active quota.')
     for service,name in NAMES.items():
-        entries=json.loads((EVIDENCE/service/'http-execution.json').read_text(encoding='utf-8'))
-        r.output(service+'-rate','Allowed, rejected and recovered requests',api_text(entries[-5:]),name,'6.1 — Rate limiting','The live harness set a two-request/two-second window: two business requests succeeded, the third returned 429 with Retry-After, /health remained available and a request succeeded after the window. Unit tests separately cover configurable limits, boundary expiry and capacity exhaustion.')
+        if not r.external('postman',service,'rate'):
+            r.p('PENDING — '+name+': add Tatiana’s own Postman captures of permitted requests, HTTP 429 with Retry-After, and recovery after the window.')
     r.p('Limitation: quotas are per process and per IP. The image uses one Gunicorn worker to avoid multiple independent quotas. Multiple replicas need a shared store or gateway limiter; NAT can cause users to share a quota. Throttling is not claimed to be distributed DDoS protection.')
     r.h('6.2 Secure configuration management',2)
     r.p('Owner: Tatiana Kaado. Targets: all three assigned services and their shared JWT interoperability. A usable signing key is no longer embedded in source. JWT_SECRET or JWT_SECRET_FILE must supply at least 32 bytes; ambiguous, missing, short and known placeholder values are rejected. scripts/init_local.py generates a random 64-character key in an owner-only .env and refuses to replace an existing file without --rotate. Neither .env nor secrets/ is committed or copied into images.')
@@ -266,8 +263,8 @@ def main():
     r.h('6.3 Health and readiness checks',2)
     r.p('Owner: Tatiana Kaado. Targets: all three assigned services. /health reports liveness. /ready queries the service’s own table (or the shared users table for Reports) through the database and checks required peer health endpoints with bounded timeouts. Threats requires Users for critical-indicator handling; Vulnerabilities requires Assets and Users; Reports requires its six source services. Optional best-effort audit/notification delivery is not treated as a hard dependency for every mutation.')
     for service,name in NAMES.items():
-        entries=json.loads((EVIDENCE/service/'http-execution.json').read_text(encoding='utf-8'))
-        r.output(service+'-ready','Dependency shutdown and recovery',api_text([e for e in entries if '/ready' in e['request']]),name,'6.3 — Readiness','The Users server was actually shut down in the isolated harness and then restarted. Readiness changed from 200 to 503 and back to 200. Missing-schema readiness is covered separately by an isolated pytest case.')
+        if not r.external('postman',service,'readiness'):
+            r.p('PENDING — '+name+': add Tatiana’s own Postman captures of healthy readiness, a real required-dependency outage, and recovery.')
     r.p('An operator can remove an unready instance from routing while using liveness to distinguish a running process from a healthy dependency chain. The probes are operational indicators, not a proof that every downstream business operation or third-party provider is healthy.')
 
     r.page();r.h('Git preservation and history')
