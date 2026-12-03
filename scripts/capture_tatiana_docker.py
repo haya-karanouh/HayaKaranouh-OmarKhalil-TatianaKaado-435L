@@ -15,7 +15,7 @@ from database.seed import USERS
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / "evidence/Sprint_II/docker"
+TARGET = ROOT / "evidence/Tatiana_Kaado/Sprint_II/docker"
 COMPOSE = ("docker", "compose", "-f", "compose.tatiana.yaml")
 PORTS = {"threats": 5004, "reports": 5006, "vulnerabilities": 5007}
 JWT = re.compile(r"\beyJ[\w-]+\.[\w-]+\.[\w-]+\b")

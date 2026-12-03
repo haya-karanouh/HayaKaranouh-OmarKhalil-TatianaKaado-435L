@@ -21,11 +21,11 @@ The collection currently has a separate rate-limit folder for Threats only. Appl
 UPLOAD ALL SCREENSHOTS USING THE GITHUB WEBSITE
 1. Open https://github.com/haya-karanouh/HayaKaranouh-OmarKhalil-TatianaKaado-435L/tree/sprint2/tatiana-kaado
 2. Confirm the branch selector says sprint2/tatiana-kaado, not main or Omar's branch.
-3. Open evidence > Sprint_II > postman.
+3. Open evidence > Tatiana_Kaado > Sprint_II > postman.
 4. Choose Add file > Upload files. Drag your screenshot files into the upload area. If necessary use several batches.
 5. Enter a meaningful message, e.g. Add Tatiana Sprint II Postman HTTP evidence. Commit directly to sprint2/tatiana-kaado.
 6. Reopen several images on GitHub to verify they uploaded correctly and are readable.
-7. Upload GitHub history screenshots into evidence/Sprint_II as well, with clear filenames such as github-sprint1-history.png and github-tatiana-sprint2-history.png.
+7. Upload GitHub history screenshots into evidence/Tatiana_Kaado/Sprint_II as well, with clear filenames such as github-sprint1-history.png and github-tatiana-sprint2-history.png.
 
 PUT THE IMAGES INSIDE THE WORD REPORT TOO — MANDATORY
 Uploading a folder alone does NOT meet the report requirement.
@@ -35,7 +35,7 @@ Option B: Register each screenshot in reports/postman-manifest.json, pull those 
   {
     "service": "threats",
     "section": "http",
-    "file": "evidence/Sprint_II/postman/threats-http-400.png",
+    "file": "evidence/Tatiana_Kaado/Sprint_II/postman/threats-http-400.png",
     "caption": "Tatiana Kaado — Threat Intelligence — Requirement 5 — Missing fields return HTTP 400",
     "explanation": "An empty JSON request is rejected before a threat is stored."
   }
