@@ -41,7 +41,7 @@ The three service images run non-root, bind unique loopback host ports, use Comp
 Compose publishes Tatiana’s Users, Assets and Incidents dependencies on host ports 25001–25003 by default so Omar’s Docker stack and Postman demo can run alongside it. Remove any earlier TATIANA_USERS_HOST_PORT, TATIANA_ASSETS_HOST_PORT and TATIANA_INCIDENTS_HOST_PORT overrides to use these defaults. Omar’s Postman demo uses 15001–15003, 15005 and 15009. Tatiana’s Docker host ports 5004, 5006 and 5007 are fixed.
 Stop with: docker compose -f compose.tatiana.yaml down
 Do not add --volumes unless you intentionally want to delete the demonstration database.
-Docker execution was verified on Omar Khalil’s machine. See evidence/Tatiana_Kaado/Sprint_II/docker/execution.log and reports/docker-manifest.json. The capture script creates synthetic records in the demonstration database and stops, starts and recreates each assigned container. Run it against the local demonstration stack.
+Docker execution was verified on Omar Khalil’s machine. See evidence/Tatiana_Kaado/Sprint_II/additional_evidence/docker/execution.log and reports/docker-manifest.json. The capture script creates synthetic records in the demonstration database and stops, starts and recreates each assigned container. Run it against the local demonstration stack.
 
 SECRET ROTATION
 python -m scripts.init_local --rotate
