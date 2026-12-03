@@ -23,7 +23,7 @@ def configure(project):
 @task
 def build(project, logger):
     root, service_dir = project_paths(project)
-    for directory in (service_dir, root / "common", root / "sprint2_omar"):
+    for directory in (service_dir, root / "common"):
         if not compileall.compile_dir(directory, quiet=1, maxlevels=0):
             raise RuntimeError(f"Compilation failed in {directory.name}")
     logger.info("Compiled %s and its shared modules", service_dir.name)
@@ -36,12 +36,12 @@ def package(project, logger):
     output = service_dir / "target" / f"{project.name}-{project.version}.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-        for directory in (service_dir, root / "common", root / "sprint2_omar"):
+        for directory in (service_dir, root / "common"):
             for path in sorted(directory.glob("*.py")):
                 if path.name not in {"build.py", "pybuilder_tasks.py", "profile.py", "demo.py"}:
                     archive.write(path, path.relative_to(root))
         for path in (root / "requirements.txt", root / "services" / "__init__.py",
-                     root / "sprint2_omar" / "runtime.txt"):
+                     root / "deployment" / "requirements-omar-runtime.txt"):
             archive.write(path, path.relative_to(root))
     logger.info("Created %s", output)
 

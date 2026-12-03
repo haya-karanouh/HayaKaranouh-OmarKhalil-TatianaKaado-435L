@@ -196,6 +196,10 @@ Evidence is written beneath `evidence/<Full_Name_with_underscores>/`; numbered P
 
 The `scripts.evidence.login(username, password)` helper uses `POST /users/login` when it exists. For a 404 response only, it warns and falls back to `scripts.dev_token`; this fallback checks that the requested seeded account is active.
 
+## Sprint II
+
+- [Omar Khalil: build, deployment, and Postman guide](RUN_SPRINT_II_OMAR.md)
+
 ## Technical references
 
 - [Flask blueprints](https://flask.palletsprojects.com/en/stable/blueprints/) and [error handling](https://flask.palletsprojects.com/en/stable/errorhandling/)
