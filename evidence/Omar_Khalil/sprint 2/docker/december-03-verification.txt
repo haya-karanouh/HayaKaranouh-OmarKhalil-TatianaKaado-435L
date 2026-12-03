@@ -1,0 +1,37 @@
+﻿Omar Khalil | Docker verification | 2026-12-03
+$ docker compose -p omar-sprint2 -f compose.omar.yml ps -a
+NAME                             IMAGE                          COMMAND                  SERVICE           CREATED      STATUS                  PORTS
+omar-sprint2-assets-1            omar-sprint2-assets            "waitress-serve --li…"   assets            3 days ago   Up 3 days (healthy)     127.0.0.1:5002->5002/tcp
+omar-sprint2-db-init-1           omar-sprint2-db-init           "python -m database.…"   db-init           3 days ago   Exited (0) 3 days ago   
+omar-sprint2-incidents-1         omar-sprint2-incidents         "waitress-serve --li…"   incidents         3 days ago   Up 3 days (healthy)     127.0.0.1:5003->5003/tcp
+omar-sprint2-logs-1              omar-sprint2-logs              "waitress-serve --li…"   logs              3 days ago   Up 3 days               
+omar-sprint2-notifications-1     omar-sprint2-notifications     "waitress-serve --li…"   notifications     3 days ago   Up 3 days               
+omar-sprint2-playbooks-1         omar-sprint2-playbooks         "waitress-serve --li…"   playbooks         3 days ago   Up 3 days (healthy)     127.0.0.1:5009->5009/tcp
+omar-sprint2-users-1             omar-sprint2-users             "waitress-serve --li…"   users             3 days ago   Up 3 days               127.0.0.1:5001->5001/tcp
+omar-sprint2-vulnerabilities-1   omar-sprint2-vulnerabilities   "waitress-serve --li…"   vulnerabilities   3 days ago   Up 3 days               
+$ docker compose -p omar-sprint2 -f compose.omar.yml images assets incidents playbooks
+CONTAINER                  REPOSITORY               TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+omar-sprint2-assets-1      omar-sprint2-assets      latest              linux/amd64         6d6303f6b621        54.7MB              3 days ago
+omar-sprint2-incidents-1   omar-sprint2-incidents   latest              linux/amd64         c34df5d66839        54.7MB              3 days ago
+omar-sprint2-playbooks-1   omar-sprint2-playbooks   latest              linux/amd64         500254ce3da1        54.7MB              3 days ago
+$ docker network inspect omar-sprint2_default (container membership)
+omar-sprint2-assets-1
+omar-sprint2-vulnerabilities-1
+omar-sprint2-incidents-1
+omar-sprint2-notifications-1
+omar-sprint2-logs-1
+omar-sprint2-users-1
+omar-sprint2-playbooks-1
+
+Health check: assets
+healthy
+Health check: incidents
+healthy
+Health check: playbooks
+healthy
+$ docker volume inspect omar-sprint2_omar-data (name and driver)
+omar-sprint2_omar-data local
+$ docker inspect (container mounts)
+/omar-sprint2-assets-1 omar-sprint2_omar-data:/data
+/omar-sprint2-incidents-1 omar-sprint2_omar-data:/data
+/omar-sprint2-playbooks-1 omar-sprint2_omar-data:/data
