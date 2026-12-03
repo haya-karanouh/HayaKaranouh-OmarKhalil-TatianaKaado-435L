@@ -3,7 +3,7 @@
 from flask import Flask
 
 from common.db import init_db
-from sprint2_omar.http import register_sprint2_errors
+from common.http_errors import register_sprint2_errors
 from services.assets.routes import blueprint
 
 

@@ -1,6 +1,8 @@
 """Vulnerability business logic. Author: Tatiana Kaado."""
 
 from datetime import datetime, timezone
+from sqlalchemy import select
+from common.serialization import serialize_mapping
 import requests
 from werkzeug.exceptions import ServiceUnavailable
 from common.constants import ADMIN, DATA_CREATED, INCIDENT_SEVERITIES, VULNERABILITY_STATUSES
@@ -100,12 +102,18 @@ class VulnerabilitiesService:
                     raise ValueError()
             except (TypeError, ValueError):
                 raise ValidationError("asset_id must be a positive integer")
-        query = db.session.query(Vulnerability)
+        query = select(Vulnerability.__table__)
         for field, value in filters.items():
             query = query.filter(getattr(Vulnerability, field) == value)
-        rows = query.order_by(Vulnerability.id).all()
+        rows = db.session.execute(query.order_by(Vulnerability.id)).mappings().all()
         assets = self.assets() if rows else {}
-        return [self.serialize(row, assets) for row in rows]
+        result = []
+        for row in rows:
+            asset = assets.get(row['asset_id'])
+            if asset is None:
+                raise ServiceUnavailable(f"Assets service omitted linked asset {row['asset_id']}")
+            result.append({**serialize_mapping(row), 'asset_name': asset['name'], 'asset_status': asset['status']})
+        return result
 
     @staticmethod
     def find(vulnerability_id):

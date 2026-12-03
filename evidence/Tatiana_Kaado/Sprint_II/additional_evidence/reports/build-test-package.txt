@@ -1,0 +1,89 @@
+Working directory: services/reports
+$ make build test package PYTHON=/private/tmp/sprint2-tools/bin/python PYB=/private/tmp/sprint2-tools/bin/pyb
+/private/tmp/sprint2-tools/bin/pyb build
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:20
+------------------------------------------------------------
+[INFO]  Building security-reports version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+[INFO]  Going to execute task build
+Validated Python modules for reports
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-reports
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+        Environments: 
+               Tasks: build [4 ms]
+Build finished at 2026-12-01 20:15:22
+Build took 1 seconds (1866 ms)
+/private/tmp/sprint2-tools/bin/pyb test
+...........................                                              [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.7-final-0 _______________
+
+Name                           Stmts   Miss  Cover   Missing
+------------------------------------------------------------
+common/__init__.py                 0      0   100%
+common/auth.py                    38      5    87%   43-45, 56-57
+common/config.py                  14      0   100%
+common/constants.py               31      0   100%
+common/db.py                      13      0   100%
+common/errors.py                  30      0   100%
+common/models.py                 112      0   100%
+common/operations.py              68      1    99%   66
+common/runtime_errors.py          17      7    59%   16-22
+common/secure_config.py           12      0   100%
+common/serialization.py            3      1    67%   6
+common/service_client.py          21     14    33%   10-12, 17-20, 28-34, 39-45
+common/validators.py              57     40    30%   17-27, 32-39, 43, 47-50, 54-58, 62, 66, 70, 80, 84-90
+services/reports/__init__.py       0      0   100%
+services/reports/app.py           16      1    94%   24
+services/reports/routes.py        34      0   100%
+services/reports/service.py       60      1    98%   45
+------------------------------------------------------------
+TOTAL                            526     70    87%
+Coverage XML written to file artifacts/reports/coverage.xml
+27 passed, 43 deselected in 1.57s
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:22
+------------------------------------------------------------
+[INFO]  Building security-reports version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+[INFO]  Going to execute task test
+Validated Python modules for reports
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-reports
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+        Environments: 
+               Tasks: build [2 ms] test [3264 ms]
+Build finished at 2026-12-01 20:15:27
+Build took 5 seconds (5107 ms)
+/private/tmp/sprint2-tools/bin/pyb package
+PyBuilder version 0.13.25
+Build started at 2026-12-01 20:15:27
+------------------------------------------------------------
+[INFO]  Building security-reports version 2.0.0
+[INFO]  Executing build in /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+[INFO]  Going to execute task package
+Validated Python modules for reports
+Package: artifacts/reports/reports-2.0.0.tar.gz (9797 bytes)
+------------------------------------------------------------
+BUILD SUCCESSFUL
+------------------------------------------------------------
+Build Summary
+             Project: security-reports
+             Version: 2.0.0
+      Base directory: /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports
+        Environments: 
+               Tasks: build [4 ms] package [80 ms]
+Build finished at 2026-12-01 20:15:29
+Build took 2 seconds (2249 ms)
+
+Exit code: 0

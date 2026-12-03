@@ -1,0 +1,11 @@
+$ python -m scripts.init_local --env-file <temporary .env>
+Private .env written (0600); key value is not printed.
+Restart all services together. Previously issued JWTs become invalid after rotation.
+Permissions: 0o600 Key bytes: 64 (value not displayed)
+$ python -m scripts.init_local --env-file <temporary .env> --rotate
+Private .env written (0600); key value is not printed.
+Restart all services together. Previously issued JWTs become invalid after rotation.
+Permissions: 0o600 Key bytes: 64 (value not displayed)
+Previous token rejected after rotation: PASS
+Replacement token accepted: PASS
+The project .env was not modified by this demonstration.

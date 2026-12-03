@@ -1,0 +1,218 @@
+BEFORE {
+  "median_ms": 66.77361270012625,
+  "batches_ms": [
+    72.79060119981295,
+    66.10961260012118,
+    70.4682732000947,
+    67.43761280013132,
+    59.301211799902376,
+    64.15103280014591
+  ],
+  "python_peak_mib": 6.329145431518555,
+  "rss_start_mib": 76.23828125,
+  "rss_peak_mib": 76.34765625,
+  "rss_delta_mib": 0.109375
+}
+CPU profile
+         992794 function calls (992779 primitive calls) in 0.701 seconds
+
+   Ordered by: cumulative time
+   List reduced from 302 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003    0.701    0.701 profile_service.py:58(elapsed)
+        5    0.010    0.002    0.698    0.140 profile_service.py:120(run)
+        5    0.008    0.002    0.666    0.133 baseline.py:88(list)
+    15000    0.118    0.000    0.329    0.000 baseline.py:39(serialize)
+        5    0.001    0.000    0.310    0.062 query.py:2746(all)
+        5    0.001    0.000    0.303    0.061 result.py:1372(all)
+        5    0.000    0.000    0.302    0.060 _result_cy.py:359(_allrows)
+        5    0.000    0.000    0.281    0.056 result.py:1282(_fetchall_impl)
+        5    0.002    0.000    0.281    0.056 result.py:1895(_fetchall_impl)
+       10    0.007    0.001    0.280    0.028 loading.py:216(chunks)
+        5    0.000    0.000    0.150    0.030 _result_cy.py:338(_raw_all_tuples)
+    15000    0.043    0.000    0.123    0.000 loading.py:1077(_instance)
+   165300    0.064    0.000    0.121    0.000 {built-in method builtins.getattr}
+        5    0.004    0.001    0.102    0.020 _result_cy.py:119(list_map)
+    15000    0.006    0.000    0.098    0.000 _result_cy.py:287(single_interim_row)
+
+
+
+Line profile
+Timer unit: 1e-09 s
+
+Total time: 1.98245 s
+File: /var/folders/nl/pprnvhqs4tb2nyszhjvd3f000000gn/T/service-profile-o0htanjf/baseline.py
+Function: VulnerabilitiesService.list at line 88
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    88                                               def list(self, filters=None):
+    89         5      12000.0   2400.0      0.0          filters = dict(filters or {})
+    90         5      45000.0   9000.0      0.0          require_fields(filters, set(), {"cve_id", "severity", "asset_id", "status"})
+    91         5       3000.0    600.0      0.0          if "cve_id" in filters and not valid_cve(filters["cve_id"]):
+    92                                                       raise ValidationError("Invalid CVE filter")
+    93        15      13000.0    866.7      0.0          for field, choices in [("severity", INCIDENT_SEVERITIES), ("status", VULNERABILITY_STATUSES)]:
+    94        10       3000.0    300.0      0.0              if field in filters and filters[field] not in choices:
+    95                                                           raise ValidationError(f"Invalid {field} filter")
+    96         5       2000.0    400.0      0.0          if "asset_id" in filters:
+    97                                                       try:
+    98                                                           filters["asset_id"] = int(filters["asset_id"])
+    99                                                           if filters["asset_id"] < 1:
+   100                                                               raise ValueError()
+   101                                                       except (TypeError, ValueError):
+   102                                                           raise ValidationError("asset_id must be a positive integer")
+   103         5     909000.0 181800.0      0.0          query = db.session.query(Vulnerability)
+   104         5       4000.0    800.0      0.0          for field, value in filters.items():
+   105                                                       query = query.filter(getattr(Vulnerability, field) == value)
+   106         5 1143483000.0 2.29e+08     57.7          rows = query.order_by(Vulnerability.id).all()
+   107         5   18847000.0 3.77e+06      1.0          assets = self.assets() if rows else {}
+   108         5  819127000.0 1.64e+08     41.3          return [self.serialize(row, assets) for row in rows]
+
+Total time: 2.09106 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       2000.0   2000.0      0.0      start = time.perf_counter()
+    60         6       9000.0   1500.0      0.0      for _ in range(repeat):
+    61         5 2091039000.0 4.18e+08    100.0          run()
+    62         1      10000.0  10000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+
+
+AFTER {
+  "median_ms": 51.36703079988365,
+  "batches_ms": [
+    50.08667340007378,
+    57.0277687998896,
+    49.96958599949721,
+    52.64738819969352,
+    50.0214710002183,
+    56.59481639959267
+  ],
+  "python_peak_mib": 3.2565746307373047,
+  "rss_start_mib": 76.62109375,
+  "rss_peak_mib": 76.62109375,
+  "rss_delta_mib": 0.0
+}
+CPU profile
+         1112349 function calls (1112344 primitive calls) in 0.754 seconds
+
+   Ordered by: cumulative time
+   List reduced from 271 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003    0.754    0.754 profile_service.py:58(elapsed)
+        5    0.002    0.000    0.751    0.150 profile_service.py:120(run)
+        5    0.031    0.006    0.748    0.150 service.py:90(list)
+    15000    0.081    0.000    0.411    0.000 serialization.py:5(serialize_mapping)
+    15000    0.070    0.000    0.265    0.000 row.py:375(items)
+        5    0.001    0.000    0.258    0.052 result.py:1679(all)
+        5    0.006    0.001    0.257    0.051 _result_cy.py:359(_allrows)
+        5    0.000    0.000    0.194    0.039 result.py:1282(_fetchall_impl)
+        5    0.001    0.000    0.194    0.039 result.py:1895(_fetchall_impl)
+       10    0.032    0.003    0.193    0.019 loading.py:216(chunks)
+   180000    0.063    0.000    0.174    0.000 _row_cy.py:137(_get_by_key_impl_mapping)
+        5    0.000    0.000    0.161    0.032 _result_cy.py:338(_raw_all_tuples)
+        5    0.004    0.001    0.113    0.023 _result_cy.py:119(list_map)
+   180000    0.078    0.000    0.111    0.000 _row_cy.py:140(_get_by_key_impl)
+    15000    0.006    0.000    0.108    0.000 _result_cy.py:287(single_interim_row)
+
+
+
+Line profile
+Timer unit: 1e-09 s
+
+Total time: 1.63572 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/services/vulnerabilities/service.py
+Function: VulnerabilitiesService.list at line 90
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    90                                               def list(self, filters=None):
+    91         5      23000.0   4600.0      0.0          filters = dict(filters or {})
+    92         5      39000.0   7800.0      0.0          require_fields(filters, set(), {"cve_id", "severity", "asset_id", "status"})
+    93         5       3000.0    600.0      0.0          if "cve_id" in filters and not valid_cve(filters["cve_id"]):
+    94                                                       raise ValidationError("Invalid CVE filter")
+    95        15      10000.0    666.7      0.0          for field, choices in [("severity", INCIDENT_SEVERITIES), ("status", VULNERABILITY_STATUSES)]:
+    96        10       5000.0    500.0      0.0              if field in filters and filters[field] not in choices:
+    97                                                           raise ValidationError(f"Invalid {field} filter")
+    98         5       2000.0    400.0      0.0          if "asset_id" in filters:
+    99                                                       try:
+   100                                                           filters["asset_id"] = int(filters["asset_id"])
+   101                                                           if filters["asset_id"] < 1:
+   102                                                               raise ValueError()
+   103                                                       except (TypeError, ValueError):
+   104                                                           raise ValidationError("asset_id must be a positive integer")
+   105         5     202000.0  40400.0      0.0          query = select(Vulnerability.__table__)
+   106         5       7000.0   1400.0      0.0          for field, value in filters.items():
+   107                                                       query = query.filter(getattr(Vulnerability, field) == value)
+   108         5  536972000.0 1.07e+08     32.8          rows = db.session.execute(query.order_by(Vulnerability.id)).mappings().all()
+   109         5   20760000.0 4.15e+06      1.3          assets = self.assets() if rows else {}
+   110         5       8000.0   1600.0      0.0          result = []
+   111     15005   11914000.0    794.0      0.7          for row in rows:
+   112     15000   49833000.0   3322.2      3.0              asset = assets.get(row['asset_id'])
+   113     15000    9350000.0    623.3      0.6              if asset is None:
+   114                                                           raise ServiceUnavailable(f"Assets service omitted linked asset {row['asset_id']}")
+   115     15000 1006589000.0  67105.9     61.5              result.append({**serialize_mapping(row), 'asset_name': asset['name'], 'asset_status': asset['status']})
+   116         5       4000.0    800.0      0.0          return result
+
+Total time: 1.65627 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       2000.0   2000.0      0.0      start = time.perf_counter()
+    60         6      10000.0   1666.7      0.0      for _ in range(repeat):
+    61         5 1656253000.0 3.31e+08    100.0          run()
+    62         1       8000.0   8000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+
+
+RESULT SUMMARY
+{
+  "service": "vulnerabilities",
+  "platform": "macOS-12.1-x86_64-i386-64bit-Mach-O",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "rows": 3000,
+  "repeat": 5,
+  "batches": 6,
+  "parity": true,
+  "dependency_fixture": "Deterministic payloads; 3 ms delay per call; no real network",
+  "baseline_commit": "41144c90d99a2a369f85ba316528b32acf05ef17",
+  "before": {
+    "median_ms": 66.77361270012625,
+    "batches_ms": [
+      72.79060119981295,
+      66.10961260012118,
+      70.4682732000947,
+      67.43761280013132,
+      59.301211799902376,
+      64.15103280014591
+    ],
+    "python_peak_mib": 6.329145431518555,
+    "rss_start_mib": 76.23828125,
+    "rss_peak_mib": 76.34765625,
+    "rss_delta_mib": 0.109375
+  },
+  "after": {
+    "median_ms": 51.36703079988365,
+    "batches_ms": [
+      50.08667340007378,
+      57.0277687998896,
+      49.96958599949721,
+      52.64738819969352,
+      50.0214710002183,
+      56.59481639959267
+    ],
+    "python_peak_mib": 3.2565746307373047,
+    "rss_start_mib": 76.62109375,
+    "rss_peak_mib": 76.62109375,
+    "rss_delta_mib": 0.0
+  },
+  "change_percent": 23.072859588161045
+}

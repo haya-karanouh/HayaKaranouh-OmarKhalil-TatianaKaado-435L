@@ -25,13 +25,13 @@ x-peers: &peers
   <<: *common
   build:
     context: .
-    dockerfile: sprint2_omar/Dockerfile.peers
+    dockerfile: deployment/Dockerfile.omar-dependencies
 
 services:
   db-init:
     build:
       context: .
-      dockerfile: sprint2_omar/Dockerfile.peers
+      dockerfile: deployment/Dockerfile.omar-dependencies
     environment: *environment
     volumes:
       - omar-data:/data

@@ -1,5 +1,7 @@
 # Security Incident Detection and Response Management System
 
+**Tatiana Kaado — Sprint II:** see [RUN_SPRINT_II.txt](RUN_SPRINT_II.txt) for the three-service build, test, profiling, Docker and Postman workflow. Generate local signing configuration with `python -m scripts.init_local` before starting services. The original Sprint I version is preserved by the `sprint1-final` tag.
+
 Sprint I backend for **EECE 435L**. All nine Flask services implement their business APIs: Users, Assets, Incidents, Threat Intelligence, Audit Logs, Security Reports, Vulnerabilities, Notifications, and Playbooks. Each service runs in its own process and port, communicates with peers over HTTP, and uses the shared SQLAlchemy models and SQLite database. The project provides 54 business endpoints and nine `GET /health` routes. A frontend is outside the scope of this sprint.
 
 ## Team and service ownership
@@ -195,6 +197,10 @@ python -m scripts.evidence.haya_karanouh_evidence
 Evidence is written beneath `evidence/<Full_Name_with_underscores>/`; numbered PNGs are accompanied by `captions.md`. `EvidenceRecorder.api` sends a real request before capturing its status, elapsed time, and response. `EvidenceRecorder.db` permits read-only parameterized SQLite queries. `EvidenceRecorder.text` captures supplied command output. No response or query result is synthesized by the recorder.
 
 The `scripts.evidence.login(username, password)` helper uses `POST /users/login` when it exists. For a 404 response only, it warns and falls back to `scripts.dev_token`; this fallback checks that the requested seeded account is active.
+
+## Sprint II
+
+- [Omar Khalil: build, deployment, and Postman guide](RUN_SPRINT_II_OMAR.md)
 
 ## Technical references
 

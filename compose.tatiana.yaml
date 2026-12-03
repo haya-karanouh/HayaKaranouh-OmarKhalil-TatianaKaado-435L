@@ -1,0 +1,508 @@
+{
+  "name": "tatiana-sprint2",
+  "services": {
+    "initialize": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "command": [
+        "python",
+        "-m",
+        "database.seed"
+      ],
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008"
+      },
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "restart": "no"
+    },
+    "users": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "USERS_RATE_LIMIT": "${USERS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:${TATIANA_USERS_HOST_PORT:-25001}:5001"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=5)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "command": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:5001",
+        "--workers",
+        "1",
+        "--threads",
+        "4",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "services.users.app:app"
+      ]
+    },
+    "assets": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "ASSETS_RATE_LIMIT": "${ASSETS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:${TATIANA_ASSETS_HOST_PORT:-25002}:5002"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5002/health', timeout=5)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "command": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:5002",
+        "--workers",
+        "1",
+        "--threads",
+        "4",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "services.assets.app:app"
+      ]
+    },
+    "incidents": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "INCIDENTS_RATE_LIMIT": "${INCIDENTS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:${TATIANA_INCIDENTS_HOST_PORT:-25003}:5003"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5003/health', timeout=5)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "command": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:5003",
+        "--workers",
+        "1",
+        "--threads",
+        "4",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "services.incidents.app:app"
+      ]
+    },
+    "threats": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/threats/Dockerfile"
+      },
+      "image": "security-threats:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "THREATS_RATE_LIMIT": "${THREATS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:5004:5004"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5004/ready', timeout=8)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      }
+    },
+    "logs": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "LOGS_RATE_LIMIT": "${LOGS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:5005:5005"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5005/health', timeout=5)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "command": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:5005",
+        "--workers",
+        "1",
+        "--threads",
+        "4",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "services.logs.app:app"
+      ]
+    },
+    "reports": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/reports/Dockerfile"
+      },
+      "image": "security-reports:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "REPORTS_RATE_LIMIT": "${REPORTS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:5006:5006"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5006/ready', timeout=8)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      }
+    },
+    "vulnerabilities": {
+      "build": {
+        "context": ".",
+        "dockerfile": "services/vulnerabilities/Dockerfile"
+      },
+      "image": "security-vulnerabilities:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "VULNERABILITIES_RATE_LIMIT": "${VULNERABILITIES_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:5007:5007"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5007/ready', timeout=8)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      }
+    },
+    "notifications": {
+      "build": {
+        "context": ".",
+        "dockerfile": "deployment/Dockerfile.dependencies"
+      },
+      "image": "security-dependencies:2.0.0",
+      "environment": {
+        "JWT_SECRET": "${JWT_SECRET:?Generate a local key with python -m scripts.init_local}",
+        "DATABASE_URL": "sqlite:////data/security_incidents.db",
+        "RATE_LIMIT": "${RATE_LIMIT:-120}",
+        "RATE_WINDOW_SECONDS": "${RATE_WINDOW_SECONDS:-60}",
+        "USERS_SERVICE_URL": "http://users:5001",
+        "ASSETS_SERVICE_URL": "http://assets:5002",
+        "INCIDENTS_SERVICE_URL": "http://incidents:5003",
+        "THREATS_SERVICE_URL": "http://threats:5004",
+        "LOGS_SERVICE_URL": "http://logs:5005",
+        "REPORTS_SERVICE_URL": "http://reports:5006",
+        "VULNERABILITIES_SERVICE_URL": "http://vulnerabilities:5007",
+        "NOTIFICATIONS_SERVICE_URL": "http://notifications:5008",
+        "NOTIFICATIONS_RATE_LIMIT": "${NOTIFICATIONS_RATE_LIMIT:-120}"
+      },
+      "ports": [
+        "127.0.0.1:5008:5008"
+      ],
+      "volumes": [
+        "security-data:/data"
+      ],
+      "networks": [
+        "security"
+      ],
+      "depends_on": {
+        "initialize": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "restart": "unless-stopped",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5008/health', timeout=5)"
+        ],
+        "interval": "20s",
+        "timeout": "10s",
+        "retries": 3,
+        "start_period": "30s"
+      },
+      "command": [
+        "gunicorn",
+        "--bind",
+        "0.0.0.0:5008",
+        "--workers",
+        "1",
+        "--threads",
+        "4",
+        "--access-logfile",
+        "-",
+        "--error-logfile",
+        "-",
+        "services.notifications.app:app"
+      ]
+    }
+  },
+  "volumes": {
+    "security-data": {}
+  },
+  "networks": {
+    "security": {
+      "driver": "bridge"
+    }
+  }
+}

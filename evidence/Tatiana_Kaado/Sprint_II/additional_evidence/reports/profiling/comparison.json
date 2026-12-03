@@ -1,0 +1,43 @@
+{
+  "service": "reports",
+  "platform": "macOS-12.1-x86_64-i386-64bit-Mach-O",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "rows": 3000,
+  "repeat": 5,
+  "batches": 6,
+  "parity": true,
+  "dependency_fixture": "Deterministic payloads; 3 ms delay per call; no real network",
+  "baseline_commit": "41144c90d99a2a369f85ba316528b32acf05ef17",
+  "before": {
+    "median_ms": 23.050106900336687,
+    "batches_ms": [
+      22.22144240004127,
+      23.972181999852182,
+      21.725416999834124,
+      22.81816360045923,
+      23.546722200262593,
+      23.282050200214144
+    ],
+    "python_peak_mib": 0.00258636474609375,
+    "rss_start_mib": 67.38671875,
+    "rss_peak_mib": 67.48828125,
+    "rss_delta_mib": 0.1015625
+  },
+  "after": {
+    "median_ms": 5.424107399812783,
+    "batches_ms": [
+      6.082508999679703,
+      5.408750400238205,
+      5.326799400063464,
+      6.141055800253525,
+      5.360683599428739,
+      5.4394643993873615
+    ],
+    "python_peak_mib": 0.03446769714355469,
+    "rss_start_mib": 67.546875,
+    "rss_peak_mib": 67.6171875,
+    "rss_delta_mib": 0.0703125
+  },
+  "change_percent": 76.46818982981135
+}

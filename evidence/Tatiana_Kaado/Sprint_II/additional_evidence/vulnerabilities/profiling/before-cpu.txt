@@ -1,0 +1,23 @@
+         992794 function calls (992779 primitive calls) in 0.701 seconds
+
+   Ordered by: cumulative time
+   List reduced from 302 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003    0.701    0.701 profile_service.py:58(elapsed)
+        5    0.010    0.002    0.698    0.140 profile_service.py:120(run)
+        5    0.008    0.002    0.666    0.133 baseline.py:88(list)
+    15000    0.118    0.000    0.329    0.000 baseline.py:39(serialize)
+        5    0.001    0.000    0.310    0.062 query.py:2746(all)
+        5    0.001    0.000    0.303    0.061 result.py:1372(all)
+        5    0.000    0.000    0.302    0.060 _result_cy.py:359(_allrows)
+        5    0.000    0.000    0.281    0.056 result.py:1282(_fetchall_impl)
+        5    0.002    0.000    0.281    0.056 result.py:1895(_fetchall_impl)
+       10    0.007    0.001    0.280    0.028 loading.py:216(chunks)
+        5    0.000    0.000    0.150    0.030 _result_cy.py:338(_raw_all_tuples)
+    15000    0.043    0.000    0.123    0.000 loading.py:1077(_instance)
+   165300    0.064    0.000    0.121    0.000 {built-in method builtins.getattr}
+        5    0.004    0.001    0.102    0.020 _result_cy.py:119(list_map)
+    15000    0.006    0.000    0.098    0.000 _result_cy.py:287(single_interim_row)
+
+

@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt .
+COPY deployment/requirements-omar-runtime.txt deployment/requirements-omar-runtime.txt
+RUN pip install --no-cache-dir -r deployment/requirements-omar-runtime.txt
+COPY common common
+COPY database database
+COPY services services
+RUN useradd --uid 10001 --create-home appuser && mkdir -p /data && chown appuser /app/database /data
+USER appuser

@@ -1,0 +1,57 @@
+TATIANA KAADO — SPRINT II
+Owned services: Threat Intelligence (5004), Security Reports (5006), Vulnerability Management (5007).
+The other students' service files are preserved from the existing repository.
+
+SETUP (from this repository root)
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-engineering.txt
+python -m scripts.init_local
+Do not copy a usable secret into source or commit .env. Existing .env is preserved unless --rotate is explicitly supplied.
+
+BUILD EACH OWNED SERVICE
+cd services/threats       (repeat for reports and vulnerabilities)
+make install
+make clean build test package
+Return to the repository root before the commands below.
+
+TESTS AND PROFILING
+python -m pytest -q
+python -m pytest --service threats --cov=services.threats --cov-report=term-missing
+python -m scripts.profile_service threats
+python -m scripts.profile_service reports
+python -m scripts.profile_service vulnerabilities
+The profiler reads Sprint I code from the sprint1-final tag, compares identical outputs on disposable data, and saves measurements under evidence/Tatiana_Kaado/Sprint_II/additional_evidence/.
+
+POSTMAN — YOUR OWN SCREENSHOTS
+python -m scripts.demo_tatiana
+Import postman/TatianaKaado-Sprint2.postman_collection.json and run Authentication, then each service folder.
+The demo uses temporary SQLite data and loopback ports 6001/6004/6006/6007 plus dependency services. Ctrl+C stops it.
+Controlled failure endpoints exist only in this harness; deployed service images do not include the harness.
+Capture the actual request, response body and HTTP status in Postman for 200, 400, 401, 403, 404, 500 and 503.
+Rate limiting: restart with THREATS_RATE_LIMIT=2 RATE_WINDOW_SECONDS=10 python -m scripts.demo_tatiana; obtain a Users token, then send three threat list requests within 10 seconds. Expect 200, 200, 429; wait and verify recovery. Repeat with REPORTS_RATE_LIMIT and VULNERABILITIES_RATE_LIMIT.
+Place screenshots in evidence/Tatiana_Kaado/Sprint_II/screenshots/ and list them in reports/postman-manifest.json (template included). Run python -m scripts.make_tatiana_report to embed them beside their explanations.
+The automated HTTP transcript is supplemental evidence, not a substitute for the required Postman screenshots.
+
+DOCKER (requires an installed Docker engine)
+python -m scripts.check_deployment
+python -m scripts.capture_tatiana_docker
+Or: docker compose -f compose.tatiana.yaml up --build -d --wait
+The three service images run non-root, bind unique loopback host ports, use Compose DNS and share a persistent named SQLite volume. Supporting service code is unchanged.
+Compose publishes Tatiana’s Users, Assets and Incidents dependencies on host ports 25001–25003 by default so Omar’s Docker stack and Postman demo can run alongside it. Remove any earlier TATIANA_USERS_HOST_PORT, TATIANA_ASSETS_HOST_PORT and TATIANA_INCIDENTS_HOST_PORT overrides to use these defaults. Omar’s Postman demo uses 15001–15003, 15005 and 15009. Tatiana’s Docker host ports 5004, 5006 and 5007 are fixed.
+Stop with: docker compose -f compose.tatiana.yaml down
+Do not add --volumes unless you intentionally want to delete the demonstration database.
+Docker execution was verified on Omar Khalil’s machine. See evidence/Tatiana_Kaado/Sprint_II/additional_evidence/docker/execution.log and reports/docker-manifest.json. The capture script creates synthetic records in the demonstration database and stops, starts and recreates each assigned container. Run it against the local demonstration stack.
+
+SECRET ROTATION
+python -m scripts.init_local --rotate
+Restart every cooperating service together, then log in again. Old tokens must fail under the new key. Never include the key or complete JWT in screenshots.
+
+GIT AND REPORT
+Sprint I: git show sprint1-final
+Sprint II: git log --graph --decorate --oneline sprint1-final..sprint2/tatiana-kaado
+python -m scripts.make_tatiana_report
+Use --reuse-existing-figures to retain the original report images for earlier captured output.
+The branch sprint2/tatiana-kaado and tag sprint1-final are published on GitHub. Tatiana’s GitHub history screenshots remain pending. Add them via reports/github-manifest.json.
+Open the Word report and update its automatic table of contents (select all, then update fields if Word does not refresh on opening).
+Keep the supplied Sprint I Word document unchanged. Submit individual documents and the team/repository text file; do not submit a combined ZIP archive.

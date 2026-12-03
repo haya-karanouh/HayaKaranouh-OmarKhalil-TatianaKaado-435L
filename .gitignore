@@ -17,8 +17,19 @@ playwright-report/
 # Sprint II local artifacts
 **/target/
 .sprint2-deps/
-.coverage*
+.coverage
+.coverage.*
 omar-sprint2-results/
 **/.pybuilder/
 
+artifacts/
+.coverage
+.coverage.*
+htmlcov/
+.pybuilder/
+target/
+*.db-shm
+*.db-wal
+secrets/
+!/evidence/Sprint_II/
 /haya-sprint2-results/

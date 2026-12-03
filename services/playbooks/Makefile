@@ -1,2 +1,2 @@
 SERVICE := playbooks
-include ../../sprint2_omar/service.mk
+include ../../scripts/omar-service.mk

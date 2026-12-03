@@ -1,0 +1,191 @@
+BEFORE {
+  "median_ms": 23.050106900336687,
+  "batches_ms": [
+    22.22144240004127,
+    23.972181999852182,
+    21.725416999834124,
+    22.81816360045923,
+    23.546722200262593,
+    23.282050200214144
+  ],
+  "python_peak_mib": 0.00258636474609375,
+  "rss_start_mib": 67.38671875,
+  "rss_peak_mib": 67.48828125,
+  "rss_delta_mib": 0.1015625
+}
+CPU profile
+         419 function calls in 0.108 seconds
+
+   Ordered by: cumulative time
+   List reduced from 28 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.108    0.108 profile_service.py:58(elapsed)
+        5    0.000    0.000    0.108    0.022 profile_service.py:120(run)
+        5    0.000    0.000    0.107    0.021 baseline.py:48(summary)
+       30    0.001    0.000    0.107    0.004 baseline.py:15(fetch)
+       30    0.001    0.000    0.105    0.004 profile_service.py:46(fixture_call)
+       30    0.105    0.003    0.105    0.003 {built-in method time.sleep}
+        5    0.000    0.000    0.000    0.000 scoping.py:259(remove)
+        5    0.000    0.000    0.000    0.000 _collections.py:611(has)
+       30    0.000    0.000    0.000    0.000 {built-in method builtins.all}
+       10    0.000    0.000    0.000    0.000 session.py:109(_app_ctx_id)
+       60    0.000    0.000    0.000    0.000 baseline.py:22(<genexpr>)
+        5    0.000    0.000    0.000    0.000 _collections.py:621(clear)
+        5    0.000    0.000    0.000    0.000 baseline.py:32(recent)
+       30    0.000    0.000    0.000    0.000 profile_service.py:55(<lambda>)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+
+
+Line profile
+Timer unit: 1e-09 s
+
+Total time: 0.113049 s
+File: /var/folders/nl/pprnvhqs4tb2nyszhjvd3f000000gn/T/service-profile-ad6nhrde/baseline.py
+Function: ReportsService.summary at line 48
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    48                                               def summary(self):
+    49        10      20000.0   2000.0      0.0          users, assets, incidents, threats, vulnerabilities, logs = [
+    50        10  112176000.0 1.12e+07     99.2              self.fetch(source) for source in ("users", "assets", "incidents", "threats", "vulnerabilities", "logs")]
+    51         5      19000.0   3800.0      0.0          return {
+    52         5      14000.0   2800.0      0.0              "users": len(users), "assets": len(assets),
+    53         5      59000.0  11800.0      0.1              "open_incidents": sum(row["status"] not in ("Resolved", "Closed") for row in incidents),
+    54         5     615000.0 123000.0      0.5              "critical_threats": sum(row["severity"] == "Critical" for row in threats),
+    55         5      46000.0   9200.0      0.0              "critical_vulnerabilities": sum(row["severity"] == "Critical" for row in vulnerabilities),
+    56         5     100000.0  20000.0      0.1              "recent_activities": self.recent(logs, "timestamp", 10),
+    57                                                   }
+
+Total time: 0.113566 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       9000.0   9000.0      0.0      start = time.perf_counter()
+    60         6      10000.0   1666.7      0.0      for _ in range(repeat):
+    61         5  113540000.0 2.27e+07    100.0          run()
+    62         1       7000.0   7000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+
+
+AFTER {
+  "median_ms": 5.424107399812783,
+  "batches_ms": [
+    6.082508999679703,
+    5.408750400238205,
+    5.326799400063464,
+    6.141055800253525,
+    5.360683599428739,
+    5.4394643993873615
+  ],
+  "python_peak_mib": 0.03446769714355469,
+  "rss_start_mib": 67.546875,
+  "rss_peak_mib": 67.6171875,
+  "rss_delta_mib": 0.0703125
+}
+CPU profile
+         4869 function calls (4584 primitive calls) in 0.030 seconds
+
+   Ordered by: cumulative time
+   List reduced from 105 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       35    0.000    0.000    0.056    0.002 _base.py:612(result_iterator)
+       30    0.000    0.000    0.056    0.002 _base.py:314(_result_or_cancel)
+       30    0.000    0.000    0.055    0.002 _base.py:428(result)
+       75    0.001    0.000    0.038    0.001 threading.py:327(wait)
+        1    0.000    0.000    0.030    0.030 profile_service.py:58(elapsed)
+        5    0.000    0.000    0.030    0.006 profile_service.py:120(run)
+        5    0.000    0.000    0.030    0.006 service.py:49(summary)
+        5    0.000    0.000    0.030    0.006 _base.py:646(__exit__)
+        5    0.000    0.000    0.029    0.006 thread.py:220(shutdown)
+       30    0.000    0.000    0.029    0.001 threading.py:1058(join)
+       30    0.000    0.000    0.029    0.001 {method 'join' of '_thread._ThreadHandle' objects}
+     30/5    0.000    0.000    0.028    0.006 threading.py:1000(_bootstrap)
+     30/5    0.000    0.000    0.028    0.006 threading.py:1027(_bootstrap_inner)
+     30/5    0.001    0.000    0.028    0.006 threading.py:983(run)
+     30/5    0.000    0.000    0.028    0.006 thread.py:70(_worker)
+
+
+
+Line profile
+Timer unit: 1e-09 s
+
+Total time: 0.035576 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/services/reports/service.py
+Function: ReportsService.summary at line 49
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    49                                               def summary(self):
+    50         5       9000.0   1800.0      0.0          sources = ("users", "assets", "incidents", "threats", "vulnerabilities", "logs")
+    51        10    3619000.0 361900.0     10.2          with ThreadPoolExecutor(max_workers=6) as executor:
+    52         5   31577000.0 6.32e+06     88.8              users, assets, incidents, threats, vulnerabilities, logs = executor.map(self.fetch, sources)
+    53         5      12000.0   2400.0      0.0          return {
+    54         5      12000.0   2400.0      0.0              "users": len(users), "assets": len(assets),
+    55         5      66000.0  13200.0      0.2              "open_incidents": sum(row["status"] not in ("Resolved", "Closed") for row in incidents),
+    56         5     183000.0  36600.0      0.5              "critical_threats": sum(row["severity"] == "Critical" for row in threats),
+    57         5      27000.0   5400.0      0.1              "critical_vulnerabilities": sum(row["severity"] == "Critical" for row in vulnerabilities),
+    58         5      71000.0  14200.0      0.2              "recent_activities": self.recent(logs, "timestamp", 10),
+    59                                                   }
+
+Total time: 0.036453 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       2000.0   2000.0      0.0      start = time.perf_counter()
+    60         6       9000.0   1500.0      0.0      for _ in range(repeat):
+    61         5   36437000.0 7.29e+06    100.0          run()
+    62         1       5000.0   5000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+
+
+RESULT SUMMARY
+{
+  "service": "reports",
+  "platform": "macOS-12.1-x86_64-i386-64bit-Mach-O",
+  "python": "3.13.7",
+  "sqlite": "3.50.4",
+  "rows": 3000,
+  "repeat": 5,
+  "batches": 6,
+  "parity": true,
+  "dependency_fixture": "Deterministic payloads; 3 ms delay per call; no real network",
+  "baseline_commit": "41144c90d99a2a369f85ba316528b32acf05ef17",
+  "before": {
+    "median_ms": 23.050106900336687,
+    "batches_ms": [
+      22.22144240004127,
+      23.972181999852182,
+      21.725416999834124,
+      22.81816360045923,
+      23.546722200262593,
+      23.282050200214144
+    ],
+    "python_peak_mib": 0.00258636474609375,
+    "rss_start_mib": 67.38671875,
+    "rss_peak_mib": 67.48828125,
+    "rss_delta_mib": 0.1015625
+  },
+  "after": {
+    "median_ms": 5.424107399812783,
+    "batches_ms": [
+      6.082508999679703,
+      5.408750400238205,
+      5.326799400063464,
+      6.141055800253525,
+      5.360683599428739,
+      5.4394643993873615
+    ],
+    "python_peak_mib": 0.03446769714355469,
+    "rss_start_mib": 67.546875,
+    "rss_peak_mib": 67.6171875,
+    "rss_delta_mib": 0.0703125
+  },
+  "change_percent": 76.46818982981135
+}

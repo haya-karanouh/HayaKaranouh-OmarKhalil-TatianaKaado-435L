@@ -1,0 +1,31 @@
+Timer unit: 1e-09 s
+
+Total time: 0.113049 s
+File: /var/folders/nl/pprnvhqs4tb2nyszhjvd3f000000gn/T/service-profile-ad6nhrde/baseline.py
+Function: ReportsService.summary at line 48
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    48                                               def summary(self):
+    49        10      20000.0   2000.0      0.0          users, assets, incidents, threats, vulnerabilities, logs = [
+    50        10  112176000.0 1.12e+07     99.2              self.fetch(source) for source in ("users", "assets", "incidents", "threats", "vulnerabilities", "logs")]
+    51         5      19000.0   3800.0      0.0          return {
+    52         5      14000.0   2800.0      0.0              "users": len(users), "assets": len(assets),
+    53         5      59000.0  11800.0      0.1              "open_incidents": sum(row["status"] not in ("Resolved", "Closed") for row in incidents),
+    54         5     615000.0 123000.0      0.5              "critical_threats": sum(row["severity"] == "Critical" for row in threats),
+    55         5      46000.0   9200.0      0.0              "critical_vulnerabilities": sum(row["severity"] == "Critical" for row in vulnerabilities),
+    56         5     100000.0  20000.0      0.1              "recent_activities": self.recent(logs, "timestamp", 10),
+    57                                                   }
+
+Total time: 0.113566 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       9000.0   9000.0      0.0      start = time.perf_counter()
+    60         6      10000.0   1666.7      0.0      for _ in range(repeat):
+    61         5  113540000.0 2.27e+07    100.0          run()
+    62         1       7000.0   7000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+

@@ -12,7 +12,8 @@ DATABASE_DIR = PROJECT_ROOT / "database"
 DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 DEFAULT_DATABASE_URL = f"sqlite:///{(DATABASE_DIR / 'security_incidents.db').as_posix()}"
 DATABASE_URL = os.getenv("DATABASE_URL", DEFAULT_DATABASE_URL)
-JWT_SECRET = os.getenv("JWT_SECRET", "development-only-secret-change-me-435l")
+from common.secure_config import signing_key
+JWT_SECRET = signing_key()
 JWT_ALGORITHM = "HS256"
 
 SERVICE_PORTS = {

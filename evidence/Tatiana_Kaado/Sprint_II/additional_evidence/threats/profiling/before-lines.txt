@@ -1,0 +1,32 @@
+Timer unit: 1e-09 s
+
+Total time: 1.66775 s
+File: /var/folders/nl/pprnvhqs4tb2nyszhjvd3f000000gn/T/service-profile-sorpvoj0/baseline.py
+Function: ThreatsService.list at line 70
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    70                                               def list(self, filters=None):
+    71         5      14000.0   2800.0      0.0          filters = dict(filters or {})
+    72         5      42000.0   8400.0      0.0          require_fields(filters, set(), {"threat_type", "threat_value", "severity", "source"})
+    73         5      95000.0  19000.0      0.0          self.validate({key: value for key, value in filters.items() if key != "threat_type"})
+    74         5       3000.0    600.0      0.0          if "threat_type" in filters and filters["threat_type"] not in THREAT_TYPES:
+    75                                                       raise ValidationError("Invalid threat_type")
+    76         5     964000.0 192800.0      0.1          query = db.session.query(Threat)
+    77         5       6000.0   1200.0      0.0          for field, value in filters.items():
+    78                                                       column = getattr(Threat, field)
+    79                                                       query = query.filter(column.contains(value, autoescape=True) if field == "threat_value" else column == value)
+    80         5 1666623000.0 3.33e+08     99.9          return [self.serialize(row) for row in query.order_by(Threat.id).all()]
+
+Total time: 1.67148 s
+File: /Users/tatianakaado/Downloads/Sprint 1/backend/scripts/profile_service.py
+Function: elapsed at line 58
+
+Line #      Hits         Time  Per Hit   % Time  Line Contents
+==============================================================
+    58                                           def elapsed(run, repeat):
+    59         1       2000.0   2000.0      0.0      start = time.perf_counter()
+    60         6      12000.0   2000.0      0.0      for _ in range(repeat):
+    61         5 1671465000.0 3.34e+08    100.0          run()
+    62         1       5000.0   5000.0      0.0      return (time.perf_counter() - start) * 1000 / repeat
+

@@ -1,0 +1,9 @@
+$ git log --graph --oneline --decorate sprint1-final..sprint2
+* 4981869 (HEAD -> sprint2) Verify owned readiness tables and retain coverage and throttle scenarios
+* 27f9cf5 Add isolated Postman demonstrations and reproducible deployment verification
+* 9fe62ed Reduce listing allocations and parallelize report source retrieval with profiling
+* 1a67746 Automate builds and define container deployment for Tatiana services
+* 0796433 Test Tatiana service logic, HTTP failures and security enhancement boundaries
+* a38aa10 Add secure configuration, throttling and readiness for Tatiana services
+* c786cb0 (origin/main, origin/HEAD, main) Merge pull request #5 from haya-karanouh/sprint2/omar-khalil
+* 23f9853 (origin/sprint2/omar-khalil) Implement Omar Khalil's Sprint II service enhancements

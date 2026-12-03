@@ -1,6 +1,7 @@
 """Reports collected exclusively over HTTP. Author: Tatiana Kaado."""
 
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import requests
 from werkzeug.exceptions import ServiceUnavailable
 from common.constants import ADMIN, AUDITOR, LOGIN_SUCCESS, LOGIN_FAILED, REPORT_GENERATED
@@ -46,8 +47,9 @@ class ReportsService:
         return data
 
     def summary(self):
-        users, assets, incidents, threats, vulnerabilities, logs = [
-            self.fetch(source) for source in ("users", "assets", "incidents", "threats", "vulnerabilities", "logs")]
+        sources = ("users", "assets", "incidents", "threats", "vulnerabilities", "logs")
+        with ThreadPoolExecutor(max_workers=6) as executor:
+            users, assets, incidents, threats, vulnerabilities, logs = executor.map(self.fetch, sources)
         return {
             "users": len(users), "assets": len(assets),
             "open_incidents": sum(row["status"] not in ("Resolved", "Closed") for row in incidents),
