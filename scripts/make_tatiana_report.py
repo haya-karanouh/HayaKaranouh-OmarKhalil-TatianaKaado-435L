@@ -16,7 +16,7 @@ from docx.oxml.ns import qn
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parents[1]
-EVIDENCE=ROOT/'evidence/Tatiana_Kaado/Sprint_II'
+EVIDENCE=ROOT/'evidence/Tatiana_Kaado/Sprint_II/additional_evidence'
 REPORTS=ROOT/'reports'
 NAMES={'threats':'Threat Intelligence','reports':'Security Reports','vulnerabilities':'Vulnerability Management'}
 FONT='/System/Library/Fonts/Menlo.ttc'
@@ -239,7 +239,7 @@ def main():
             r.p('Interpretation: concurrent source waits reduce latency for the controlled delayed sources, while thread creation adds allocation overhead. The result does not establish a production speedup, and faster/no-delay sources may benefit less. Source failures still propagate as 503; the executor waits for its running calls to finish.')
         else:
             r.p('Interpretation: direct mapping serialization reduces both the measured latency and Python allocation peak while preserving output values and order. RSS may remain unchanged or retain a higher baseline because Python/the allocator keep memory; zero sampled RSS delta does not mean the operation allocated no memory.')
-        r.p('Coverage evidence and uncovered service lines are shown in Section 2. Raw .prof files, line reports and comparison.json remain in evidence/Tatiana_Kaado/Sprint_II/'+service+'/profiling/.')
+        r.p('Coverage evidence and uncovered service lines are shown in Section 2. Raw .prof files, line reports and comparison.json remain in evidence/Tatiana_Kaado/Sprint_II/additional_evidence/'+service+'/profiling/.')
 
     r.page();r.h('5. HTTP status codes and error handling')
     r.table(['Status','Meaning','Demonstrated scenario'],[['400','Bad request','Missing required fields; unsupported report query'],['401','Unauthenticated','Protected request without a bearer token'],['403','Not permitted','Employee requests an administrator/auditor operation'],['404','Missing resource/route','Nonexistent indicator/finding; nonexistent report route'],['500','Unexpected server failure','Authenticated request with a controlled runtime fault in the isolated demo'],['503','Temporarily unavailable','Controlled SQLite-busy error; real required-peer outage in readiness']])

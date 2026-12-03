@@ -21,7 +21,7 @@ python -m pytest --service threats --cov=services.threats --cov-report=term-miss
 python -m scripts.profile_service threats
 python -m scripts.profile_service reports
 python -m scripts.profile_service vulnerabilities
-The profiler reads Sprint I code from the sprint1-final tag, compares identical outputs on disposable data, and saves measurements under evidence/Tatiana_Kaado/Sprint_II/.
+The profiler reads Sprint I code from the sprint1-final tag, compares identical outputs on disposable data, and saves measurements under evidence/Tatiana_Kaado/Sprint_II/additional_evidence/.
 
 POSTMAN — YOUR OWN SCREENSHOTS
 python -m scripts.demo_tatiana
@@ -30,7 +30,7 @@ The demo uses temporary SQLite data and loopback ports 6001/6004/6006/6007 plus 
 Controlled failure endpoints exist only in this harness; deployed service images do not include the harness.
 Capture the actual request, response body and HTTP status in Postman for 200, 400, 401, 403, 404, 500 and 503.
 Rate limiting: restart with THREATS_RATE_LIMIT=2 RATE_WINDOW_SECONDS=10 python -m scripts.demo_tatiana; obtain a Users token, then send three threat list requests within 10 seconds. Expect 200, 200, 429; wait and verify recovery. Repeat with REPORTS_RATE_LIMIT and VULNERABILITIES_RATE_LIMIT.
-Place screenshots in evidence/Tatiana_Kaado/Sprint_II/postman/ and list them in reports/postman-manifest.json (template included). Run python -m scripts.make_tatiana_report to embed them beside their explanations.
+Place screenshots in evidence/Tatiana_Kaado/Sprint_II/screenshots/ and list them in reports/postman-manifest.json (template included). Run python -m scripts.make_tatiana_report to embed them beside their explanations.
 The automated HTTP transcript is supplemental evidence, not a substitute for the required Postman screenshots.
 
 DOCKER (requires an installed Docker engine)
